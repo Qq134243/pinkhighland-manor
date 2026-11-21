@@ -1,0 +1,17 @@
+# 系统文件
+.DS_Store
+
+# 依赖与构建产物（可由 tools/package.mjs 重新生成）
+tools/node_modules/
+dist/
+*.zip
+PinkHighland庄园云参观-静态网页包/
+
+# Lux3D 原始模型与日志（体积大，压缩后的模型在 assets/models/）
+tools/lux3d/models/
+tools/lux3d/logs/
+
+# 密钥：只放环境变量，不进仓库
+.env
+.env.*
+credentials*.json

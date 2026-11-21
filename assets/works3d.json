@@ -1,0 +1,50 @@
+{
+ "3D-work-amethyst-opener": {
+  "file": "assets/models/3D-work-amethyst-opener.glb",
+  "bytes": 183260,
+  "tris": 14000,
+  "key": "work-amethyst-opener"
+ },
+ "3D-work-dagger-pendant-gold": {
+  "file": "assets/models/3D-work-dagger-pendant-gold.glb",
+  "bytes": 327172,
+  "tris": 14000,
+  "key": "work-dagger-pendant-gold"
+ },
+ "3D-work-earstud-opener": {
+  "file": "assets/models/3D-work-earstud-opener.glb",
+  "bytes": 218676,
+  "tris": 14000,
+  "key": "work-earstud-opener"
+ },
+ "3D-work-mop-pendant": {
+  "file": "assets/models/3D-work-mop-pendant.glb",
+  "bytes": 455444,
+  "tris": 14000,
+  "key": "work-mop-pendant"
+ },
+ "3D-work-braided-opener": {
+  "file": "assets/models/3D-work-braided-opener.glb",
+  "bytes": 190536,
+  "tris": 14000,
+  "key": "work-braided-opener"
+ },
+ "3D-work-jewelled-opener": {
+  "file": "assets/models/3D-work-jewelled-opener.glb",
+  "bytes": 233828,
+  "tris": 14000,
+  "key": "work-jewelled-opener"
+ },
+ "3D-work-opener-65": {
+  "file": "assets/models/3D-work-opener-65.glb",
+  "bytes": 200112,
+  "tris": 14000,
+  "key": "work-opener-65"
+ },
+ "3D-work-dagger-necklace": {
+  "file": "assets/models/3D-work-dagger-necklace.glb",
+  "bytes": 268208,
+  "tris": 14000,
+  "key": "work-dagger-necklace"
+ }
+}

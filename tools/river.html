@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><title>river dev</title>
+<script type="importmap">{ "imports": { "three": "../vendor/three/three.module.js", "three/addons/": "../vendor/three/addons/" } }</script>
+<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/companion.css">
+<style>html,body{overflow:auto;touch-action:auto;background:#111} #box{width:1100px;margin:20px auto}</style></head>
+<body><div id="box"><div class="wr-river" id="rv"></div></div>
+<script type="module">
+// 开发用：单独看“愿望来信”的河（tools/river.mjs 截图用）
+import * as THREE from 'three';
+import { WishRiver } from '../js/wishriver.js';
+const r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05; r.domElement.className = 'cp-gl';
+const w = new WishRiver(); w.mount(document.getElementById('rv'), r);
+w.setLetters(['想把梦里的花园，做成一盏玻璃灯。','想把奶奶的手写信，留在一件作品里。','想用 AI，把反复梦见的地方画出来。','想参加一场不必擅长任何事的手作。','想找一个地方，安静地说说最近的心情。','想认识几个，愿意一起认真感受美的人。'].map(c=>({label:'灵感示例',content:c})));
+window.river = w; let last = performance.now();
+const loop = (t) => { requestAnimationFrame(loop); w.render(Math.min(0.05, (t - last) / 1000)); last = t; }; requestAnimationFrame(loop);
+window.ready = true;
+</script></body></html>

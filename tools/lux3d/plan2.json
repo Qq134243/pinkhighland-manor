@@ -1,0 +1,358 @@
+{
+  "task": "Pink Highland 云参观 - 3F 钟表匠工具 + 3F 古董藏品 + 地下室工坊 单体模型（批次2）",
+  "planVersion": 1,
+  "createdAt": "2026-11-16",
+  "mode": "openapi",
+  "region": "cn",
+  "host": "Claude Code",
+  "operation": "text-to-3d",
+  "endpoint": "/lux3d/v1/generate/text-to-3d/task/create",
+  "scope": "20 independent single objects for the web cloud tour: 5 watchmaker instruments (3F), 8 antique/medieval collectibles for 3F display cases, 7 basement-workshop machines/fixtures. No room, floor or shell. Separate task journal from the 9-works image-to-3D batch.",
+  "route": "Lux3D text-to-3D for all 20. Reference image 地下室.png (vaulted stone cellar workshop) used only to inform descriptions (chandelier, wall lamps, anvil on stump, tool board, belt lathe); image-to-3D not used because every object in it is small (~100-200 px), in perspective and partly occluded.",
+  "notInScope": "Vaulted cellar shell, workbenches, display cases, glass dome for W05 (added locally in three.js), lighting; scaling to real size is done locally (approxRealSize).",
+  "common": {
+    "promptPrefix": "Single independent premium game asset for a first-person European aristocratic manor museum. Sophisticated hand-painted 3D textures with realistic historical proportions, restrained painterly brush strokes, broad clean tonal shapes, subtle painted edge highlights and selective wear. Palette: dark walnut, cognac leather, oxblood velvet, olive green, warm ivory stone and aged brass. Keep decorative carving crisp and material families distinct. Neutral soft illumination, no baked directional sunshine, hard cast shadows or glowing bloom. Complete coherent object with believable unseen back, underside and structural connections. No unrelated objects, room, floor slab, written labels, watermark or presentation pedestal.",
+    "style": "hand_painted",
+    "fourView": false,
+    "outputFormat": [
+      "glb"
+    ],
+    "versionRule": "Same per-asset rule as the earlier manor batch (core model plan): G1-Turbo with enablePbr for open/mechanical structures with see-through gaps; G1 for compact objects whose look is mostly surface detail.",
+    "customSize": "not sent (earlier batch scaled locally too)",
+    "aiPredictSize": "not sent"
+  },
+  "items": [
+    {
+      "seq": "1",
+      "id": "W01",
+      "name": "钟表匠微型车床",
+      "zone": "3F watchmaker",
+      "approxRealSize": "~0.45 m long",
+      "version": "G1-Turbo",
+      "faceCount": 30000,
+      "style": "hand_painted",
+      "enablePbr": true,
+      "outputFormat": [
+        "glb"
+      ],
+      "risk": "medium",
+      "riskNotes": "Small mechanical parts may fuse; open bed spacing matters.",
+      "prompt": "Single independent premium game asset for a first-person European aristocratic manor museum. Sophisticated hand-painted 3D textures with realistic historical proportions, restrained painterly brush strokes, broad clean tonal shapes, subtle painted edge highlights and selective wear. Palette: dark walnut, cognac leather, oxblood velvet, olive green, warm ivory stone and aged brass. Keep decorative carving crisp and material families distinct. Neutral soft illumination, no baked directional sunshine, hard cast shadows or glowing bloom. Complete coherent object with believable unseen back, underside and structural connections. No unrelated objects, room, floor slab, written labels, watermark or presentation pedestal. Subject: antique Swiss watchmaker's micro lathe: polished steel bed bar, brass headstock with small stepped pulley, tailstock and tool rest, mounted on a small rectangular dark walnut base board. Fine but coherent mechanical parts, open gaps between headstock and tailstock. Flat stable underside so it stands upright on a shelf or floor."
+    },
+    {
+      "seq": "2",
+      "id": "W02",
+      "name": "黄铜双节工作台灯",
+      "zone": "3F watchmaker",
+      "approxRealSize": "~0.6 m",
+      "version": "G1-Turbo",
+      "faceCount": 20000,
+      "style": "hand_painted",
+      "enablePbr": true,
+      "outputFormat": [
+        "glb"
+      ],
+      "risk": "medium",
+      "riskNotes": "Thin articulated arms; the earlier brass table lamp needed one retry.",
+      "prompt": "Single independent premium game asset for a first-person European aristocratic manor museum. Sophisticated hand-painted 3D textures with realistic historical proportions, restrained painterly brush strokes, broad clean tonal shapes, subtle painted edge highlights and selective wear. Palette: dark walnut, cognac leather, oxblood velvet, olive green, warm ivory stone and aged brass. Keep decorative carving crisp and material families distinct. Neutral soft illumination, no baked directional sunshine, hard cast shadows or glowing bloom. Complete coherent object with believable unseen back, underside and structural connections. No unrelated objects, room, floor slab, written labels, watermark or presentation pedestal. Subject: antique two-arm articulated brass workbench lamp: heavy round brass foot, two straight brass arms joined by visible knuckle hinges and a tension spring, dome shade with green enamel outside and brass rim. Neutral unlit fixture, clear open angles between the arms. Flat stable underside so it stands upright on a shelf or floor."
+    },
+    {
+      "seq": "3",
+      "id": "W03",
+      "name": "钟表匠显微镜",
+      "zone": "3F watchmaker",
+      "approxRealSize": "~0.35 m",
+      "version": "G1",
+      "faceCount": 20000,
+      "style": "hand_painted",
+      "outputFormat": [
+        "glb"
+      ],
+      "risk": "low",
+      "riskNotes": "",
+      "prompt": "Single independent premium game asset for a first-person European aristocratic manor museum. Sophisticated hand-painted 3D textures with realistic historical proportions, restrained painterly brush strokes, broad clean tonal shapes, subtle painted edge highlights and selective wear. Palette: dark walnut, cognac leather, oxblood velvet, olive green, warm ivory stone and aged brass. Keep decorative carving crisp and material families distinct. Neutral soft illumination, no baked directional sunshine, hard cast shadows or glowing bloom. Complete coherent object with believable unseen back, underside and structural connections. No unrelated objects, room, floor slab, written labels, watermark or presentation pedestal. Subject: antique brass monocular microscope used by a watchmaker: horseshoe cast foot, curved brass limb, focusing knobs, black lacquered tube with brass eyepiece and objective, small round stage with spring clips. Flat stable underside so it stands upright on a shelf or floor."
+    },
+    {
+      "seq": "4",
+      "id": "W04",
+      "name": "钟表工具与零件盘",
+      "zone": "3F watchmaker",
+      "approxRealSize": "~0.4 m wide",
+      "version": "G1",
+      "faceCount": 20000,
+      "style": "hand_painted",
+      "outputFormat": [
+        "glb"
+      ],
+      "risk": "high",
+      "riskNotes": "Many tiny loose parts: likely to merge into a textured tray; low value at display distance.",
+      "prompt": "Single independent premium game asset for a first-person European aristocratic manor museum. Sophisticated hand-painted 3D textures with realistic historical proportions, restrained painterly brush strokes, broad clean tonal shapes, subtle painted edge highlights and selective wear. Palette: dark walnut, cognac leather, oxblood velvet, olive green, warm ivory stone and aged brass. Keep decorative carving crisp and material families distinct. Neutral soft illumination, no baked directional sunshine, hard cast shadows or glowing bloom. Complete coherent object with believable unseen back, underside and structural connections. No unrelated objects, room, floor slab, written labels, watermark or presentation pedestal. Subject: shallow rectangular dark walnut watchmaker's tray with low raised edges, neatly laid steel tweezers, three small screwdrivers with turned wooden handles, a black eyepiece loupe and several scattered brass gears and tiny screws resting flat inside. Objects attached to the tray floor as one coherent piece. Flat stable underside so it stands upright on a shelf or floor."
+    },
+    {
+      "seq": "5",
+      "id": "W05",
+      "name": "镂空座钟（玻璃罩本地加）",
+      "zone": "3F watchmaker",
+      "approxRealSize": "~0.4 m",
+      "version": "G1-Turbo",
+      "faceCount": 30000,
+      "style": "hand_painted",
+      "enablePbr": true,
+      "outputFormat": [
+        "glb"
+      ],
+      "risk": "medium",
+      "riskNotes": "Glass dome deliberately excluded - generated glass tends to come out opaque (earlier vitrine and lantern glass had to be rebuilt locally); a clear dome is added in three.js.",
+      "prompt": "Single independent premium game asset for a first-person European aristocratic manor museum. Sophisticated hand-painted 3D textures with realistic historical proportions, restrained painterly brush strokes, broad clean tonal shapes, subtle painted edge highlights and selective wear. Palette: dark walnut, cognac leather, oxblood velvet, olive green, warm ivory stone and aged brass. Keep decorative carving crisp and material families distinct. Neutral soft illumination, no baked directional sunshine, hard cast shadows or glowing bloom. Complete coherent object with believable unseen back, underside and structural connections. No unrelated objects, room, floor slab, written labels, watermark or presentation pedestal. Subject: antique French skeleton mantel clock: open pierced brass frame showing layered gear trains, white enamel chapter ring with black numerals-free tick marks, blued steel hands, small pendulum, standing on an oval stepped black marble and brass base. Clearly separated gear layers and see-through gaps. No glass dome. Flat stable underside so it stands upright on a shelf or floor."
+    },
+    {
+      "seq": "6",
+      "id": "A01",
+      "name": "中世纪骑士头盔",
+      "zone": "3F collectibles",
+      "approxRealSize": "~0.35 m",
+      "version": "G1",
+      "faceCount": 20000,
+      "style": "hand_painted",
+      "outputFormat": [
+        "glb"
+      ],
+      "risk": "low",
+      "riskNotes": "",
+      "prompt": "Single independent premium game asset for a first-person European aristocratic manor museum. Sophisticated hand-painted 3D textures with realistic historical proportions, restrained painterly brush strokes, broad clean tonal shapes, subtle painted edge highlights and selective wear. Palette: dark walnut, cognac leather, oxblood velvet, olive green, warm ivory stone and aged brass. Keep decorative carving crisp and material families distinct. Neutral soft illumination, no baked directional sunshine, hard cast shadows or glowing bloom. Complete coherent object with believable unseen back, underside and structural connections. No unrelated objects, room, floor slab, written labels, watermark or presentation pedestal. Subject: medieval steel knight's great helm: flat-topped cylindrical polished steel helmet with riveted bands, narrow horizontal eye slit, small breathing holes on the face plate, cross-shaped brass reinforcement, slight dents and age patina. Closed bottom rim resting level. Flat stable underside so it stands upright on a shelf or floor."
+    },
+    {
+      "seq": "7",
+      "id": "A02",
+      "name": "带鞘中世纪长剑",
+      "zone": "3F collectibles",
+      "approxRealSize": "~1.0 m",
+      "version": "G1",
+      "faceCount": 20000,
+      "style": "hand_painted",
+      "outputFormat": [
+        "glb"
+      ],
+      "risk": "medium",
+      "riskNotes": "Very long and thin; sword and scabbard may fuse. Option: drop the scabbard.",
+      "prompt": "Single independent premium game asset for a first-person European aristocratic manor museum. Sophisticated hand-painted 3D textures with realistic historical proportions, restrained painterly brush strokes, broad clean tonal shapes, subtle painted edge highlights and selective wear. Palette: dark walnut, cognac leather, oxblood velvet, olive green, warm ivory stone and aged brass. Keep decorative carving crisp and material families distinct. Neutral soft illumination, no baked directional sunshine, hard cast shadows or glowing bloom. Complete coherent object with believable unseen back, underside and structural connections. No unrelated objects, room, floor slab, written labels, watermark or presentation pedestal. Subject: medieval arming sword lying flat beside its scabbard as one display piece: straight double-edged steel blade with fuller, simple steel crossguard, brown leather wrapped grip, round wheel pommel; dark brown leather scabbard with brass chape and throat fittings placed parallel to the sword, both resting flat. Flat underside so it lies stable on a display tray."
+    },
+    {
+      "seq": "8",
+      "id": "A03",
+      "name": "镀金圣杯",
+      "zone": "3F collectibles",
+      "approxRealSize": "~0.25 m",
+      "version": "G1",
+      "faceCount": 20000,
+      "style": "hand_painted",
+      "outputFormat": [
+        "glb"
+      ],
+      "risk": "low",
+      "riskNotes": "",
+      "prompt": "Single independent premium game asset for a first-person European aristocratic manor museum. Sophisticated hand-painted 3D textures with realistic historical proportions, restrained painterly brush strokes, broad clean tonal shapes, subtle painted edge highlights and selective wear. Palette: dark walnut, cognac leather, oxblood velvet, olive green, warm ivory stone and aged brass. Keep decorative carving crisp and material families distinct. Neutral soft illumination, no baked directional sunshine, hard cast shadows or glowing bloom. Complete coherent object with believable unseen back, underside and structural connections. No unrelated objects, room, floor slab, written labels, watermark or presentation pedestal. Subject: medieval gilt silver chalice: wide shallow cup, ornate knop in the middle of the stem set with red and blue cabochon gems, engraved Gothic foliage, broad hexafoil foot. Warm aged gold with darker recesses. Flat stable underside so it stands upright on a shelf or floor."
+    },
+    {
+      "seq": "9",
+      "id": "A04",
+      "name": "黄铜星盘（带小座）",
+      "zone": "3F collectibles",
+      "approxRealSize": "~0.25 m",
+      "version": "G1-Turbo",
+      "faceCount": 20000,
+      "style": "hand_painted",
+      "enablePbr": true,
+      "outputFormat": [
+        "glb"
+      ],
+      "risk": "medium",
+      "riskNotes": "Pierced rete may fill in; reads mostly as a flat disc.",
+      "prompt": "Single independent premium game asset for a first-person European aristocratic manor museum. Sophisticated hand-painted 3D textures with realistic historical proportions, restrained painterly brush strokes, broad clean tonal shapes, subtle painted edge highlights and selective wear. Palette: dark walnut, cognac leather, oxblood velvet, olive green, warm ivory stone and aged brass. Keep decorative carving crisp and material families distinct. Neutral soft illumination, no baked directional sunshine, hard cast shadows or glowing bloom. Complete coherent object with believable unseen back, underside and structural connections. No unrelated objects, room, floor slab, written labels, watermark or presentation pedestal. Subject: Renaissance brass astrolabe standing upright in a small dark walnut cradle stand: round brass mater plate with engraved degree scale ring, pierced lace-like rete with star pointers, central pin and rotating alidade bar, suspension ring on top. Open pierced gaps in the rete; engraving without readable text. Flat stable underside so it stands upright on a shelf or floor."
+    },
+    {
+      "seq": "10",
+      "id": "A05",
+      "name": "古董沙漏",
+      "zone": "3F collectibles",
+      "approxRealSize": "~0.3 m",
+      "version": "G1-Turbo",
+      "faceCount": 18000,
+      "style": "hand_painted",
+      "enablePbr": true,
+      "outputFormat": [
+        "glb"
+      ],
+      "risk": "medium",
+      "riskNotes": "Glass may render opaque/milky; may need a local glass material swap.",
+      "prompt": "Single independent premium game asset for a first-person European aristocratic manor museum. Sophisticated hand-painted 3D textures with realistic historical proportions, restrained painterly brush strokes, broad clean tonal shapes, subtle painted edge highlights and selective wear. Palette: dark walnut, cognac leather, oxblood velvet, olive green, warm ivory stone and aged brass. Keep decorative carving crisp and material families distinct. Neutral soft illumination, no baked directional sunshine, hard cast shadows or glowing bloom. Complete coherent object with believable unseen back, underside and structural connections. No unrelated objects, room, floor slab, written labels, watermark or presentation pedestal. Subject: antique hourglass: two clear glass bulbs joined at a narrow neck with pale sand in the lower bulb, held between round turned dark walnut top and bottom plates connected by four slim brass-capped turned wooden posts. Real open space between the posts. Flat stable underside so it stands upright on a shelf or floor."
+    },
+    {
+      "seq": "11",
+      "id": "A06",
+      "name": "打开的古董怀表",
+      "zone": "3F collectibles",
+      "approxRealSize": "~0.12 m",
+      "version": "G1",
+      "faceCount": 15000,
+      "style": "hand_painted",
+      "outputFormat": [
+        "glb"
+      ],
+      "risk": "medium",
+      "riskNotes": "Chain links may fuse into a solid strip.",
+      "prompt": "Single independent premium game asset for a first-person European aristocratic manor museum. Sophisticated hand-painted 3D textures with realistic historical proportions, restrained painterly brush strokes, broad clean tonal shapes, subtle painted edge highlights and selective wear. Palette: dark walnut, cognac leather, oxblood velvet, olive green, warm ivory stone and aged brass. Keep decorative carving crisp and material families distinct. Neutral soft illumination, no baked directional sunshine, hard cast shadows or glowing bloom. Complete coherent object with believable unseen back, underside and structural connections. No unrelated objects, room, floor slab, written labels, watermark or presentation pedestal. Subject: antique open-face gold pocket watch with its hinged front lid swung open, white enamel dial with fine tick marks and thin black hands, knurled crown and bow, a short curled gold chain with a T-bar lying beside it. Engraved floral lid interior. Flat underside so it lies stable on a display tray."
+    },
+    {
+      "seq": "12",
+      "id": "A07",
+      "name": "珐琅镀金圣物匣",
+      "zone": "3F collectibles",
+      "approxRealSize": "~0.3 m",
+      "version": "G1",
+      "faceCount": 25000,
+      "style": "hand_painted",
+      "outputFormat": [
+        "glb"
+      ],
+      "risk": "low",
+      "riskNotes": "",
+      "prompt": "Single independent premium game asset for a first-person European aristocratic manor museum. Sophisticated hand-painted 3D textures with realistic historical proportions, restrained painterly brush strokes, broad clean tonal shapes, subtle painted edge highlights and selective wear. Palette: dark walnut, cognac leather, oxblood velvet, olive green, warm ivory stone and aged brass. Keep decorative carving crisp and material families distinct. Neutral soft illumination, no baked directional sunshine, hard cast shadows or glowing bloom. Complete coherent object with believable unseen back, underside and structural connections. No unrelated objects, room, floor slab, written labels, watermark or presentation pedestal. Subject: medieval Limoges-style reliquary casket shaped like a small house with a pitched roof: gilt copper frame, deep blue champlevé enamel panels with gold figures and rosettes, crest of pierced gilt ornament along the roof ridge, four short square feet. Flat stable underside so it stands upright on a shelf or floor."
+    },
+    {
+      "seq": "13",
+      "id": "A08",
+      "name": "锡釉彩陶药罐",
+      "zone": "3F collectibles",
+      "approxRealSize": "~0.3 m",
+      "version": "G1",
+      "faceCount": 18000,
+      "style": "hand_painted",
+      "outputFormat": [
+        "glb"
+      ],
+      "risk": "low",
+      "riskNotes": "",
+      "prompt": "Single independent premium game asset for a first-person European aristocratic manor museum. Sophisticated hand-painted 3D textures with realistic historical proportions, restrained painterly brush strokes, broad clean tonal shapes, subtle painted edge highlights and selective wear. Palette: dark walnut, cognac leather, oxblood velvet, olive green, warm ivory stone and aged brass. Keep decorative carving crisp and material families distinct. Neutral soft illumination, no baked directional sunshine, hard cast shadows or glowing bloom. Complete coherent object with believable unseen back, underside and structural connections. No unrelated objects, room, floor slab, written labels, watermark or presentation pedestal. Subject: Italian Renaissance majolica albarello apothecary jar: waisted cylindrical body, short neck and rim, tin-glazed white ground painted with cobalt blue and ochre yellow scrolling foliage and a central blank banner, glossy glaze with slight crazing. Flat stable underside so it stands upright on a shelf or floor."
+    },
+    {
+      "seq": "14",
+      "id": "B01",
+      "name": "铸铁皮带车床",
+      "zone": "Basement workshop",
+      "approxRealSize": "~1.8 m long",
+      "version": "G1-Turbo",
+      "faceCount": 30000,
+      "style": "hand_painted",
+      "enablePbr": true,
+      "outputFormat": [
+        "glb"
+      ],
+      "risk": "medium",
+      "riskNotes": "Belt with no overhead shaft will look cut off; complex parts.",
+      "prompt": "Single independent premium game asset for a first-person European aristocratic manor museum. Sophisticated hand-painted 3D textures with realistic historical proportions, restrained painterly brush strokes, broad clean tonal shapes, subtle painted edge highlights and selective wear. Palette: dark walnut, cognac leather, oxblood velvet, olive green, warm ivory stone and aged brass. Keep decorative carving crisp and material families distinct. Neutral soft illumination, no baked directional sunshine, hard cast shadows or glowing bloom. Complete coherent object with believable unseen back, underside and structural connections. No unrelated objects, room, floor slab, written labels, watermark or presentation pedestal. Subject: antique 19th-century belt-driven metalworking lathe: long blackened cast-iron bed with ways, stepped cone pulley headstock with a flat leather drive belt running upward a short way, tailstock, carriage with tool post and handwheels, lead screw, standing on two heavy cast-iron A-frame legs. Oiled steel highlights, open space between the legs. Flat stable underside so it stands upright on a shelf or floor."
+    },
+    {
+      "seq": "15",
+      "id": "B02",
+      "name": "立式钻床",
+      "zone": "Basement workshop",
+      "approxRealSize": "~1.7 m tall",
+      "version": "G1-Turbo",
+      "faceCount": 30000,
+      "style": "hand_painted",
+      "enablePbr": true,
+      "outputFormat": [
+        "glb"
+      ],
+      "risk": "medium",
+      "riskNotes": "",
+      "prompt": "Single independent premium game asset for a first-person European aristocratic manor museum. Sophisticated hand-painted 3D textures with realistic historical proportions, restrained painterly brush strokes, broad clean tonal shapes, subtle painted edge highlights and selective wear. Palette: dark walnut, cognac leather, oxblood velvet, olive green, warm ivory stone and aged brass. Keep decorative carving crisp and material families distinct. Neutral soft illumination, no baked directional sunshine, hard cast shadows or glowing bloom. Complete coherent object with believable unseen back, underside and structural connections. No unrelated objects, room, floor slab, written labels, watermark or presentation pedestal. Subject: antique cast-iron pillar drill press: heavy square cast-iron foot plate, tall round steel column, adjustable round work table on a bracket, head with stepped belt pulleys and a large spoked feed handwheel, vertical spindle with chuck. Blackened iron with oiled steel. Flat stable underside so it stands upright on a shelf or floor."
+    },
+    {
+      "seq": "16",
+      "id": "B03",
+      "name": "铁砧与树墩",
+      "zone": "Basement workshop",
+      "approxRealSize": "~0.9 m tall",
+      "version": "G1",
+      "faceCount": 20000,
+      "style": "hand_painted",
+      "outputFormat": [
+        "glb"
+      ],
+      "risk": "low",
+      "riskNotes": "",
+      "prompt": "Single independent premium game asset for a first-person European aristocratic manor museum. Sophisticated hand-painted 3D textures with realistic historical proportions, restrained painterly brush strokes, broad clean tonal shapes, subtle painted edge highlights and selective wear. Palette: dark walnut, cognac leather, oxblood velvet, olive green, warm ivory stone and aged brass. Keep decorative carving crisp and material families distinct. Neutral soft illumination, no baked directional sunshine, hard cast shadows or glowing bloom. Complete coherent object with believable unseen back, underside and structural connections. No unrelated objects, room, floor slab, written labels, watermark or presentation pedestal. Subject: blacksmith's forged steel London-pattern anvil with a pointed horn and hardy hole, resting on a thick round oak tree-stump block with visible bark, growth rings on top and a few iron straps. Two pieces joined as one object. Flat stable underside so it stands upright on a shelf or floor."
+    },
+    {
+      "seq": "17",
+      "id": "B04",
+      "name": "脚踏磨刀砂轮机",
+      "zone": "Basement workshop",
+      "approxRealSize": "~1.0 m",
+      "version": "G1-Turbo",
+      "faceCount": 25000,
+      "style": "hand_painted",
+      "enablePbr": true,
+      "outputFormat": [
+        "glb"
+      ],
+      "risk": "medium",
+      "riskNotes": "Thin crank and treadle linkage may break or fuse.",
+      "prompt": "Single independent premium game asset for a first-person European aristocratic manor museum. Sophisticated hand-painted 3D textures with realistic historical proportions, restrained painterly brush strokes, broad clean tonal shapes, subtle painted edge highlights and selective wear. Palette: dark walnut, cognac leather, oxblood velvet, olive green, warm ivory stone and aged brass. Keep decorative carving crisp and material families distinct. Neutral soft illumination, no baked directional sunshine, hard cast shadows or glowing bloom. Complete coherent object with believable unseen back, underside and structural connections. No unrelated objects, room, floor slab, written labels, watermark or presentation pedestal. Subject: antique treadle grinding wheel: large round grey sandstone wheel on an iron axle, cast-iron open frame on four splayed legs, foot treadle connected by a crank rod, small water trough under the wheel, wooden tool rest. Open gaps in the frame. Flat stable underside so it stands upright on a shelf or floor."
+    },
+    {
+      "seq": "18",
+      "id": "B05",
+      "name": "墙挂工具板",
+      "zone": "Basement workshop",
+      "approxRealSize": "~1.2 x 0.8 m",
+      "version": "G1",
+      "faceCount": 25000,
+      "style": "hand_painted",
+      "outputFormat": [
+        "glb"
+      ],
+      "risk": "high",
+      "riskNotes": "Dozens of small tools tend to blur; cheap local alternative is a textured panel with a few tool models.",
+      "prompt": "Single independent premium game asset for a first-person European aristocratic manor museum. Sophisticated hand-painted 3D textures with realistic historical proportions, restrained painterly brush strokes, broad clean tonal shapes, subtle painted edge highlights and selective wear. Palette: dark walnut, cognac leather, oxblood velvet, olive green, warm ivory stone and aged brass. Keep decorative carving crisp and material families distinct. Neutral soft illumination, no baked directional sunshine, hard cast shadows or glowing bloom. Complete coherent object with believable unseen back, underside and structural connections. No unrelated objects, room, floor slab, written labels, watermark or presentation pedestal. Subject: dark stained wooden wall tool board with a narrow frame, rows of hanging hand tools on small pegs and leather loops: chisels with wooden handles, rasps and files, two hammers, a hand saw, calipers. Tools in relief on the board. Flat back for wall mounting."
+    },
+    {
+      "seq": "19",
+      "id": "B06",
+      "name": "工业搪瓷摇臂壁灯",
+      "zone": "Basement workshop",
+      "approxRealSize": "~0.8 m",
+      "version": "G1-Turbo",
+      "faceCount": 15000,
+      "style": "hand_painted",
+      "enablePbr": true,
+      "outputFormat": [
+        "glb"
+      ],
+      "risk": "medium",
+      "riskNotes": "Mounts on a wall, not floor-standing; thin arm.",
+      "prompt": "Single independent premium game asset for a first-person European aristocratic manor museum. Sophisticated hand-painted 3D textures with realistic historical proportions, restrained painterly brush strokes, broad clean tonal shapes, subtle painted edge highlights and selective wear. Palette: dark walnut, cognac leather, oxblood velvet, olive green, warm ivory stone and aged brass. Keep decorative carving crisp and material families distinct. Neutral soft illumination, no baked directional sunshine, hard cast shadows or glowing bloom. Complete coherent object with believable unseen back, underside and structural connections. No unrelated objects, room, floor slab, written labels, watermark or presentation pedestal. Subject: industrial black enamel swing-arm wall lamp: round cast-iron wall mounting plate, hinged double steel swing arm, black enamel dome shade with white enamel interior and a brass socket collar. Neutral unlit. Flat back plate for wall mounting."
+    },
+    {
+      "seq": "20",
+      "id": "B07",
+      "name": "铁艺环形蜡烛吊灯",
+      "zone": "Basement workshop",
+      "approxRealSize": "~1.0 m diameter",
+      "version": "G1-Turbo",
+      "faceCount": 30000,
+      "style": "hand_painted",
+      "enablePbr": true,
+      "outputFormat": [
+        "glb"
+      ],
+      "risk": "high",
+      "riskNotes": "Hanging piece (no flat base by design); thin chains and candle count may be irregular.",
+      "prompt": "Single independent premium game asset for a first-person European aristocratic manor museum. Sophisticated hand-painted 3D textures with realistic historical proportions, restrained painterly brush strokes, broad clean tonal shapes, subtle painted edge highlights and selective wear. Palette: dark walnut, cognac leather, oxblood velvet, olive green, warm ivory stone and aged brass. Keep decorative carving crisp and material families distinct. Neutral soft illumination, no baked directional sunshine, hard cast shadows or glowing bloom. Complete coherent object with believable unseen back, underside and structural connections. No unrelated objects, room, floor slab, written labels, watermark or presentation pedestal. Subject: medieval wrought-iron ring chandelier: wide flat black iron ring with twelve drip pans holding ivory pillar candles, four chains rising to a central top ring and short hanging hook, small scroll details. Unlit candles, open centre. Hangs from the ceiling - keep the top hook ring."
+    }
+  ],
+  "sequence": "All independent. Free tier: 5 concurrent slots - submit 5 at a time as slots free.",
+  "afterGeneration": "Download GLB(+ZIP) to tools/lux3d/models/batch2/, inspect vs prompt, REPORT, then scale/web-optimise. Any regeneration needs new quote + approval."
+}

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>PinkHighland 庄园云参观</title>
+<meta name="description" content="PinkHighland 欧式庄园第一人称云参观：前院、大厅、长廊画廊、书房与制表室，Helbron Cedner 的器物与手稿。">
+<meta name="theme-color" content="#120d0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%23c9a45a%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/companion.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+</head>
+<body>
+<canvas id="view" tabindex="0"></canvas>
+
+<!-- 封面：英式正式邀请函（加载进度在这里）。家徽用原图，不改不重画 -->
+<section id="loader">
+  <div class="cover-bg"></div>
+  <div class="cover-glow"></div>
+  <canvas id="motes" aria-hidden="true"></canvas>
+  <div class="cover-veil"></div>
+  <div class="cover-frame"><svg class="orn tl" viewBox="0 0 90 90" aria-hidden="true"><path d="M2 88 V12 Q2 2 12 2 H88" fill="none" stroke="currentColor" stroke-width="1"/><path d="M8 88 V18 Q8 8 18 8 H88" fill="none" stroke="currentColor" stroke-width=".5" opacity=".6"/><path d="M14 40 C14 22 22 14 40 14 M14 40 c0 -6 4 -10 9 -10 c4 0 6 3 6 6 c0 3 -2 5 -5 5" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M18 18 l5 0 l-5 5 z" fill="currentColor" opacity=".8"/><circle cx="46" cy="14" r="1.4" fill="currentColor"/><circle cx="14" cy="46" r="1.4" fill="currentColor"/></svg><svg class="orn tr" viewBox="0 0 90 90" aria-hidden="true"><path d="M2 88 V12 Q2 2 12 2 H88" fill="none" stroke="currentColor" stroke-width="1"/><path d="M8 88 V18 Q8 8 18 8 H88" fill="none" stroke="currentColor" stroke-width=".5" opacity=".6"/><path d="M14 40 C14 22 22 14 40 14 M14 40 c0 -6 4 -10 9 -10 c4 0 6 3 6 6 c0 3 -2 5 -5 5" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M18 18 l5 0 l-5 5 z" fill="currentColor" opacity=".8"/><circle cx="46" cy="14" r="1.4" fill="currentColor"/><circle cx="14" cy="46" r="1.4" fill="currentColor"/></svg><svg class="orn bl" viewBox="0 0 90 90" aria-hidden="true"><path d="M2 88 V12 Q2 2 12 2 H88" fill="none" stroke="currentColor" stroke-width="1"/><path d="M8 88 V18 Q8 8 18 8 H88" fill="none" stroke="currentColor" stroke-width=".5" opacity=".6"/><path d="M14 40 C14 22 22 14 40 14 M14 40 c0 -6 4 -10 9 -10 c4 0 6 3 6 6 c0 3 -2 5 -5 5" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M18 18 l5 0 l-5 5 z" fill="currentColor" opacity=".8"/><circle cx="46" cy="14" r="1.4" fill="currentColor"/><circle cx="14" cy="46" r="1.4" fill="currentColor"/></svg><svg class="orn br" viewBox="0 0 90 90" aria-hidden="true"><path d="M2 88 V12 Q2 2 12 2 H88" fill="none" stroke="currentColor" stroke-width="1"/><path d="M8 88 V18 Q8 8 18 8 H88" fill="none" stroke="currentColor" stroke-width=".5" opacity=".6"/><path d="M14 40 C14 22 22 14 40 14 M14 40 c0 -6 4 -10 9 -10 c4 0 6 3 6 6 c0 3 -2 5 -5 5" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M18 18 l5 0 l-5 5 z" fill="currentColor" opacity=".8"/><circle cx="46" cy="14" r="1.4" fill="currentColor"/><circle cx="14" cy="46" r="1.4" fill="currentColor"/></svg></div>
+  <div class="card">
+    <img class="crest" src="assets/works/crest-helbron-cedner.webp" alt="Helbron Cedner 家徽" width="518" height="560">
+    <p class="kicker">The House of PinkHighland</p>
+    <p class="invite">requests the pleasure of your company at</p>
+    <h1><span class="foil">An Evening</span><small>at the</small><span class="foil">Manor</span></h1>
+    <svg class="flourish" viewBox="0 0 260 24" aria-hidden="true"><path d="M18 12 H104 M156 12 H242" stroke="currentColor" stroke-width=".6"/><path d="M104 12 c6 -7 12 -7 16 0 M156 12 c-6 -7 -12 -7 -16 0" fill="none" stroke="currentColor" stroke-width=".7"/><path d="M130 5 L137 12 L130 19 L123 12 Z" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M130 9 L133 12 L130 15 L127 12 Z" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="248" cy="12" r="1.3" fill="currentColor"/></svg>
+    <p class="lede"><span>Through the lamplit forecourt and into the house:</span> <span>a fire in the great hall, a gallery of objects by Helbron Cedner,</span> <span>a library above, and a vaulted workshop below.</span></p>
+    <div class="gate">
+      <div id="bar"><i></i></div>
+      <p id="load-text">Preparing the house…</p>
+      <button id="enter" disabled><span>Enter the Manor</span></button>
+    </div>
+    <p class="rsvp">Dress: as you please &nbsp;·&nbsp; Best enjoyed with sound</p>
+  </div>
+</section>
+
+<!-- 进门后的参观指南（电脑 / 手机两版） -->
+<section id="intro">
+  <div class="sheet-intro">
+    <div class="sheet-frame"><svg class="orn tl" viewBox="0 0 90 90" aria-hidden="true"><path d="M2 88 V12 Q2 2 12 2 H88" fill="none" stroke="currentColor" stroke-width="1"/><path d="M8 88 V18 Q8 8 18 8 H88" fill="none" stroke="currentColor" stroke-width=".5" opacity=".6"/><path d="M14 40 C14 22 22 14 40 14 M14 40 c0 -6 4 -10 9 -10 c4 0 6 3 6 6 c0 3 -2 5 -5 5" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M18 18 l5 0 l-5 5 z" fill="currentColor" opacity=".8"/><circle cx="46" cy="14" r="1.4" fill="currentColor"/><circle cx="14" cy="46" r="1.4" fill="currentColor"/></svg><svg class="orn tr" viewBox="0 0 90 90" aria-hidden="true"><path d="M2 88 V12 Q2 2 12 2 H88" fill="none" stroke="currentColor" stroke-width="1"/><path d="M8 88 V18 Q8 8 18 8 H88" fill="none" stroke="currentColor" stroke-width=".5" opacity=".6"/><path d="M14 40 C14 22 22 14 40 14 M14 40 c0 -6 4 -10 9 -10 c4 0 6 3 6 6 c0 3 -2 5 -5 5" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M18 18 l5 0 l-5 5 z" fill="currentColor" opacity=".8"/><circle cx="46" cy="14" r="1.4" fill="currentColor"/><circle cx="14" cy="46" r="1.4" fill="currentColor"/></svg><svg class="orn bl" viewBox="0 0 90 90" aria-hidden="true"><path d="M2 88 V12 Q2 2 12 2 H88" fill="none" stroke="currentColor" stroke-width="1"/><path d="M8 88 V18 Q8 8 18 8 H88" fill="none" stroke="currentColor" stroke-width=".5" opacity=".6"/><path d="M14 40 C14 22 22 14 40 14 M14 40 c0 -6 4 -10 9 -10 c4 0 6 3 6 6 c0 3 -2 5 -5 5" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M18 18 l5 0 l-5 5 z" fill="currentColor" opacity=".8"/><circle cx="46" cy="14" r="1.4" fill="currentColor"/><circle cx="14" cy="46" r="1.4" fill="currentColor"/></svg><svg class="orn br" viewBox="0 0 90 90" aria-hidden="true"><path d="M2 88 V12 Q2 2 12 2 H88" fill="none" stroke="currentColor" stroke-width="1"/><path d="M8 88 V18 Q8 8 18 8 H88" fill="none" stroke="currentColor" stroke-width=".5" opacity=".6"/><path d="M14 40 C14 22 22 14 40 14 M14 40 c0 -6 4 -10 9 -10 c4 0 6 3 6 6 c0 3 -2 5 -5 5" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M18 18 l5 0 l-5 5 z" fill="currentColor" opacity=".8"/><circle cx="46" cy="14" r="1.4" fill="currentColor"/><circle cx="14" cy="46" r="1.4" fill="currentColor"/></svg></div>
+    <header class="g-head">
+      <p class="kicker">A Guide to the House</p>
+      <h2>参观指南</h2>
+      <svg class="flourish" viewBox="0 0 260 24" aria-hidden="true"><path d="M18 12 H104 M156 12 H242" stroke="currentColor" stroke-width=".6"/><path d="M104 12 c6 -7 12 -7 16 0 M156 12 c-6 -7 -12 -7 -16 0" fill="none" stroke="currentColor" stroke-width=".7"/><path d="M130 5 L137 12 L130 19 L123 12 Z" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M130 9 L133 12 L130 15 L127 12 Z" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="248" cy="12" r="1.3" fill="currentColor"/></svg>
+    </header>
+    <div class="g-cols desk">
+      <section class="g-col">
+        <h3><i>Moving About</i>行走</h3>
+        <div class="row"><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span class="what">走动<em>方向键亦可</em></span></div>
+        <div class="row"><span class="keys"><kbd class="wide">Shift</kbd></span><span class="what">按住快走</span></div>
+        <div class="row"><span class="keys"><kbd class="wide">Mouse</kbd></span><span class="what">转动视角<em>点一下画面锁定鼠标</em></span></div>
+        <div class="row"><span class="keys"><kbd class="wide">Esc</kbd></span><span class="what">暂停，释放鼠标</span></div>
+      </section>
+      <section class="g-col">
+        <h3><i>The Collection</i>藏品</h3>
+        <div class="row"><span class="keys"><kbd class="wide">Click</kbd><kbd>E</kbd></span><span class="what">查看准星对准的画作与藏品</span></div>
+        <div class="row"><span class="keys"><kbd>M</kbd></span><span class="what">藏品图录<em>楼层导览，可直接前往</em></span></div>
+        <div class="row"><span class="keys"><kbd>H</kbd></span><span class="what">参观随身册<em>藏馆手册 · AI 管家 · 纪念卡 · 愿望来信</em></span></div>
+        <div class="row"><span class="keys"><kbd>T</kbd></span><span class="what">黄昏 / 夜晚</span></div>
+      </section>
+    </div>
+    <div class="g-cols mob">
+      <section class="g-col">
+        <h3><i>Moving About</i>行走</h3>
+        <div class="row"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="30" cy="22" r="10" fill="currentColor" opacity=".35"/><path d="M30 6 l-4 5 h8z M30 54 l-4-5 h8z M6 30 l5-4 v8z M54 30 l-5-4 v8z" fill="currentColor"/></svg><span class="what">左下摇杆<em>往哪推就往哪走，推到底快走</em></span></div>
+        <div class="row"><svg viewBox="0 0 60 60"><path d="M14 30 h32 M14 30 l6-5 M14 30 l6 5 M46 30 l-6-5 M46 30 l-6 5" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="30" cy="30" r="5" fill="currentColor" opacity=".5"/></svg><span class="what">拖动屏幕<em>转动视角</em></span></div>
+      </section>
+      <section class="g-col">
+        <h3><i>The Collection</i>藏品</h3>
+        <div class="row"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="9" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="30" cy="30" r="3" fill="currentColor"/><circle cx="30" cy="30" r="18" fill="none" stroke="currentColor" stroke-width=".8" opacity=".5"/></svg><span class="what">点按画作 / 藏品<em>或点右下角“查看”</em></span></div>
+        <div class="row"><svg viewBox="0 0 60 60"><rect x="12" y="16" width="36" height="28" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M18 24 h24 M18 30 h24 M18 36 h16" stroke="currentColor" stroke-width="1.2"/></svg><span class="what">右上角“图录”<em>直接去某一层、某件藏品</em></span></div>
+        <div class="row"><svg viewBox="0 0 60 60"><path d="M16 14 h22 l6 6 v26 h-28z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M38 14 v6 h6" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M14 46 q8 -6 16 0 t16 0" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span class="what">第二排四个按钮<em>手册 · 管家 · 纪念卡 · 愿望来信</em></span></div>
+      </section>
+    </div>
+    <ol class="itinerary" aria-label="参观路线">
+      <li><b>I</b><span>前院</span><i>Forecourt</i></li>
+      <li><b>II</b><span>一楼大厅</span><i>Great Hall</i></li>
+      <li><b>III</b><span>二楼长廊</span><i>Long Gallery</i></li>
+      <li><b>IV</b><span>三楼书房</span><i>Library</i></li>
+      <li><b>V</b><span>地下工坊</span><i>Workshop</i></li>
+    </ol>
+    <p class="note">螺旋楼梯连通各层；地下工坊从楼梯厅北侧的石阶下去。</p>
+    <button id="begin"><span>Begin the Tour</span></button>
+  </div>
+</section>
+
+<!-- 游戏内界面 -->
+<div id="hud">
+  <div id="zone"><b id="zone-name"></b><i id="zone-en"></i><span id="zone-hint"></span></div>
+  <div id="tools">
+    <button id="btn-cat" title="藏品图录 (M)">图录</button>
+    <button id="btn-time" title="切换黄昏 / 夜晚 (T)">黄昏</button>
+    <button id="btn-snd" title="环境声开关">声音</button>
+    <button id="btn-set" title="设置">设置</button>
+  </div>
+  <nav id="companion-dock" aria-label="参观随身册">
+    <button data-cp="story" title="藏馆手册 (H)"><i>I</i>手册</button>
+    <button data-cp="chat" title="AI 管家"><i>II</i>管家</button>
+    <button data-cp="keepsake" title="纪念卡"><i>III</i>纪念卡</button>
+    <button data-cp="wish" title="愿望来信"><i>IV</i>愿望来信</button>
+  </nav>
+  <div id="cross"></div>
+  <div id="hint"></div>
+  <div id="fps"></div>
+  <div id="now"></div>
+  <div id="stick"><i></i></div>
+  <div id="stick-home"><i></i><span>移动</span></div>
+  <div id="look-hint">拖动转视角</div>
+  <button id="touch-look">查看</button>
+</div>
+
+<section id="pause">
+  <div class="card small">
+    <h2>暂停</h2>
+    <p>点击下方按钮继续参观。按 M 打开藏品图录。</p>
+    <button id="resume">继续参观</button>
+  </div>
+</section>
+
+<section id="panel" aria-modal="true" role="dialog">
+  <article>
+    <button id="panel-close" aria-label="关闭">×</button>
+    <div id="panel-media"></div>
+    <div class="txt">
+      <p id="panel-kind"></p>
+      <h2 id="panel-title"></h2>
+      <p id="panel-en"></p>
+      <p id="panel-text"></p>
+      <dl id="panel-meta"></dl>
+      <div id="panel-acts"><button data-pa="story">藏馆手册</button><button data-pa="chat">问 AI 管家</button><button data-pa="keepsake">写纪念卡</button></div>
+      <p class="tip">按 E / Esc 或点击空白处返回参观</p>
+    </div>
+  </article>
+</section>
+
+<section id="catalog">
+  <div class="sheet">
+    <header><h2>藏品图录 · 楼层导览</h2><button id="cat-close" aria-label="关闭">×</button></header>
+    <div id="cat-body"></div>
+  </div>
+</section>
+
+<section id="settings">
+  <h3>画质</h3>
+  <div class="seg"><button data-q="low">低</button><button data-q="medium">中</button><button data-q="high">高</button></div>
+  <h3>时间</h3>
+  <div class="seg"><button data-t="dusk">黄昏</button><button data-t="night">夜晚</button></div>
+  <h3>视角灵敏度</h3>
+  <input id="sens" type="range" min="0.4" max="2" step="0.1" value="1">
+  <label><input id="music-on" type="checkbox" checked> 背景音乐（弦乐）</label>
+  <label><input id="showfps" type="checkbox"> 显示帧率</label>
+  <button id="set-close">完成</button>
+</section>
+
+<!-- 参观随身册（藏馆手册 · AI 管家 · 纪念卡 · 愿望来信），内容由 js/companion.js 生成 -->
+<section id="companion" aria-hidden="true"></section>
+
+<noscript>需要启用 JavaScript 与 WebGL 才能参观。</noscript>
+<!-- 愿望来信的公开愿望列表：WorkBuddy 云数据库（公开配置，可选；连不上时河上显示灵感示例） -->
+<script defer src="js/cloud-config.js"></script>
+<script defer src="vendor/workbuddy-cloud.global.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

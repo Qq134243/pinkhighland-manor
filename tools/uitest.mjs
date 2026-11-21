@@ -1,0 +1,27 @@
+// 自测：介绍面板（画作 / 3D 藏品）、图录、夜景、手机竖屏。node uitest.mjs <输出目录>
+import { launch, sleep } from './cdp.mjs';
+import { mkdirSync } from 'node:fs';
+const out = process.argv[2] || 'out'; mkdirSync(out, { recursive: true });
+const b = await launch({ port: 9700 + Math.floor(Math.random() * 100), width: 1280, height: 720 });
+await b.goto('http://localhost:8090/?q=high');
+await b.waitFor('window.__tour && window.__tour.ready', 180000, 'ready');
+await b.ev("document.querySelector('#enter').click(); document.querySelector('#begin').click(); document.querySelector('#loader').style.display='none'; __tour.player.enabled = true; document.body.classList.add('locked'); true");
+const aim = async (name, x, y, z, yaw, pitch) => { await b.ev(`__tour.teleport(${x},${y},${z},${yaw},${pitch})`); await sleep(700); const t = await b.ev('__tour.target'); console.log(name, 'target =', t); return t; };
+await aim('画作近看', 10, 7.5, -12.6, 0, 0.02); await b.shot(`${out}/closeup.jpg`);
+await b.ev('__tour.inspect()'); await sleep(900); await b.shot(`${out}/panel-work.jpg`);
+await b.ev("document.querySelector('#panel-close').click()");
+await aim('天文仪', 9.9, 14.1, -10.0, 0, -0.32); await b.ev('__tour.inspect()'); await sleep(1500); await b.shot(`${out}/panel-3d.jpg`);
+await b.ev("document.querySelector('#panel-close').click()");
+await aim('大厅公共领域画', -5, 0.9, -11.2, 0, 0.42); await b.ev('__tour.inspect()'); await sleep(900); await b.shot(`${out}/panel-art.jpg`);
+await b.ev("document.querySelector('#panel-close').click()");
+await aim('展柜', 2.6, 7.5, -6.7, 0, -0.5); await b.shot(`${out}/case.jpg`);
+await b.ev("document.querySelector('#btn-cat').click()"); await sleep(600); await b.shot(`${out}/catalog.jpg`);
+await b.ev("document.querySelector('#cat-close').click()");
+await b.ev("__tour.setTime('night')"); await aim('夜景', -1.5, 0, 21, 0.05, 0.08); await sleep(800); await b.shot(`${out}/night.jpg`);
+await aim('夜·大厅', 0, 0.9, -2.2, 0.15, 0); await b.shot(`${out}/night-hall.jpg`);
+await b.ev("__tour.setTime('dusk')");
+await b.resize(390, 844, true); await sleep(500);
+await aim('手机', -1.5, 0, 21, 0.05, 0.05); await b.shot(`${out}/mobile.jpg`);
+await aim('手机画作', 10, 7.5, -12.9, 0, 0.02); await b.ev('__tour.inspect()'); await sleep(900); await b.shot(`${out}/mobile-panel.jpg`);
+if (b.errors.length) console.log('页面报错:\n' + [...new Set(b.errors)].slice(0, 10).join('\n'));
+await b.close();

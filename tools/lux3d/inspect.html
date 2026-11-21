@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Lux3D 展品检查</title>
+<style>body{margin:0;background:#555;color:#fff;font:12px sans-serif}#g{display:grid;grid-template-columns:repeat(5,1fr)}.c{position:relative}.c b{position:absolute;left:4px;top:2px;text-shadow:0 0 3px #000}img{width:100%;aspect-ratio:1;object-fit:contain;display:block;background:#444}</style>
+<script type="importmap">{"imports":{"three":"../../vendor/three/three.module.js","three/addons/":"../../vendor/three/addons/"}}</script></head>
+<body><div id="g"></div><script type="module">
+// Copy adapted from tools/models.html (not edited). One row per model: source input photo, then
+// views looking along -Z (front), -X (side) and -Y (top), each auto-framed to the bbox.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const q = new URLSearchParams(location.search);
+const ids = (q.get('ids') || '').split(',').filter(Boolean);
+const dir = q.get('dir') || 'models'; const noInput = q.get('noinput');
+const S = 600;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(S, S);
+r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
+const env = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture;
+const L = new GLTFLoader();
+const g = document.getElementById('g'); if (noInput) g.style.gridTemplateColumns = 'repeat(4,1fr)';
+const cell = (html, src) => { const d = document.createElement('div'); d.className = 'c'; const i = new Image(); i.src = src; d.append(i); d.insertAdjacentHTML('beforeend', `<b>${html}</b>`); g.append(d); };
+for (const id of ids) {
+  try {
+    const s = new THREE.Scene(); s.background = new THREE.Color(0x6a6a6a); s.environment = env;
+    s.add(new THREE.DirectionalLight(0xffffff, 1.2).translateX(2).translateY(4).translateZ(3));
+    const m = (await L.loadAsync(`${dir}/${id}_glb.glb`)).scene; s.add(m);
+    const b = new THREE.Box3().setFromObject(m), c = b.getCenter(new THREE.Vector3()), sz = b.getSize(new THREE.Vector3());
+    const R = Math.max(sz.x, sz.y, sz.z);
+    const cam = new THREE.PerspectiveCamera(30, 1, R / 100, R * 100);
+    if (!noInput) cell(`${id} input`, `inputs/${id}.jpg`);
+    for (const [name, dir, up] of [['front', [0, 0, 1], [0, 1, 0]], ['back', [0, 0, -1], [0, 1, 0]], ['side', [1, 0, 0], [0, 1, 0]], ['3/4', [0.6, 0.35, 0.72], [0, 1, 0]]]) {
+      cam.position.set(c.x + dir[0] * R * 2.5, c.y + dir[1] * R * 2.5, c.z + dir[2] * R * 2.5); cam.up.set(...up); cam.lookAt(c);
+      r.render(s, cam);
+      cell(`${id} ${name} ${sz.x.toFixed(3)}×${sz.y.toFixed(3)}×${sz.z.toFixed(3)}`, r.domElement.toDataURL());
+    }
+  } catch (e) { cell(`${id} LOAD ERROR ${e.message}`, ''); console.error(id, e.message); }
+}
+document.title = 'done';
+</script></body></html>

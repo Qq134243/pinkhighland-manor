@@ -1,0 +1,87 @@
+{
+  "task": "Pink Highland 云参观 - 九件手作展品 3D 模型（玻璃展柜陈列）",
+  "planVersion": 1,
+  "createdAt": "2026-11-16",
+  "mode": "openapi",
+  "region": "cn",
+  "host": "Claude Code",
+  "operation": "image-to-3d",
+  "endpoint": "/lux3d/v1/generate/img-to-3d/task/create",
+  "scope": "9 independent single-object assets, one generation each, no reuse between them. Each sits alone in a glass display case (~1.8 m x 0.75 m case, objects a few cm to ~30 cm, shown at real-ish size).",
+  "common": {
+    "version": "G1",
+    "versionWhy": "Small, mostly simple silhouettes whose look depends on material and surface detail (mother-of-pearl, gilt chasing, gems, engraving) - the planning guide's G1 case. G1 also always returns ZIP + PBR GLB.",
+    "outputFormat": ["glb"],
+    "expectedOutputs": ["zip", "glb"],
+    "fourView": false,
+    "fourViewWhy": "Not enabled: all inputs are single, mostly flat-lay photos; four-view would add cost and its synthetic back/side views need a consistency check. Can be added later for individual pieces if a result is too flat.",
+    "aiPredictSize": "service default (not sent)",
+    "customSize": "not sent - true dimensions unknown; models will be scaled in the three.js scene to measured sizes",
+    "style": "not applicable to image-to-3D (no style field); input photos are real objects, consistent with the manor's realistic historical look",
+    "webDelivery": "Download GLB; later compress for web (meshopt/KTX2 via gltf-transform, already in tools/node_modules) before placing in display cases."
+  },
+  "inputPrep": {
+    "script": "tools/lux3d/prep_inputs.mjs",
+    "record": "tools/lux3d/logs/prep_inputs.json",
+    "method": "Originals untouched. Long objects rotated so their axis is vertical, then cropped tightly to the object; narrow crops padded with a flat margin in the sampled background colour (no object content painted or generated).",
+    "originalsDir": "/Users/Helbroncedner/haochen/evolove/261115-xxx/pinkhighland-official/site/assets/img"
+  },
+  "items": [
+    {
+      "seq": "1", "id": "gem-necklace", "name": "宝石项链（城堡窗吊坠，333 颗宝石）",
+      "input": "inputs/gem-necklace.jpg", "faceCount": 30000,
+      "risk": "high",
+      "riskNotes": "Laid flat on red velvet; very fine fringe wires and hundreds of tiny stones - image-to-3D will produce a stylised relief, not individual gems; thin strands may merge or break. Velvet may be read as a backing slab."
+    },
+    {
+      "seq": "2", "id": "amethyst-opener", "name": "《紫晶拆信刀》",
+      "input": "inputs/amethyst-opener.jpg", "faceCount": 20000,
+      "risk": "high",
+      "riskNotes": "Held in hand: fingers and palm cover most of the mother-of-pearl handle and cannot be cropped away; strong lens-flare star on the blade; busy tapestry behind. Fingers may be modelled as part of the handle. Best fix: a new flat-lay photo on plain paper."
+    },
+    {
+      "seq": "3", "id": "dagger-pendant-gold", "name": "金色短剑吊坠",
+      "input": "inputs/dagger-pendant-gold.jpg", "faceCount": 25000,
+      "risk": "medium",
+      "riskNotes": "Fully visible and sharp, but lies on a printed star chart (text/lines behind); chain strands at the top are partly included. Rococo hilt detail is good input."
+    },
+    {
+      "seq": "4", "id": "earstud-opener", "name": "贝母柄拆信刀（柄端嵌耳钉）",
+      "input": "inputs/earstud-opener.jpg", "faceCount": 20000,
+      "risk": "low-medium",
+      "riskNotes": "Whole object visible on paper; low raking light with a dark cast shadow along one side and some handwriting behind the handle."
+    },
+    {
+      "seq": "5", "id": "mop-pendant", "name": "贝母吊坠",
+      "input": "inputs/mop-pendant.jpg", "faceCount": 25000,
+      "risk": "medium",
+      "riskNotes": "Oblique angle on folded red velvet; mother-of-pearl is blown out by glare; chain links cut at the frame. Filigree frame is visible and usable."
+    },
+    {
+      "seq": "6", "id": "opener-65", "name": "拆信刀 #65",
+      "input": "inputs/opener-65.jpg", "faceCount": 20000,
+      "risk": "low",
+      "riskNotes": "Clean top-down shot on paper, whole object visible; shadow on one side, faint handwriting behind. Thickness must be inferred (single top view)."
+    },
+    {
+      "seq": "7", "id": "dagger-necklace", "name": "《短剑吊坠项链》",
+      "input": "inputs/dagger-necklace.jpg", "faceCount": 20000,
+      "risk": "high",
+      "riskNotes": "Small in the frame (object only ~100 px wide in the source), film grain, hung against a busy woven textile; chain cut at the top. Low detail available."
+    },
+    {
+      "seq": "8", "id": "braided-opener", "name": "编织柄拆信刀",
+      "input": "inputs/braided-opener.jpg", "faceCount": 20000,
+      "risk": "low-medium",
+      "riskNotes": "Clean top-down on paper, whole object visible. Open-weave brass handle is fine detail - expect it to be baked into texture rather than true see-through geometry."
+    },
+    {
+      "seq": "9", "id": "jewelled-opener", "name": "嵌宝石拆信刀",
+      "input": "inputs/jewelled-opener.jpg", "faceCount": 20000,
+      "risk": "high",
+      "riskNotes": "Blade tip is cut off by the photo frame (object incomplete - the model will have a truncated or guessed tip); heavy diagonal shadow band; a drawing of the knife lies right beside it (excluded by rotate+crop)."
+    }
+  ],
+  "sequence": "All 9 are independent. Account is free tier (5 concurrent generation slots): submit 5, then the remaining 4 as slots free.",
+  "afterGeneration": "Download ZIP + GLB to tools/lux3d/models/, inspect each against its photo, then REPORT to Lux3D, then web-optimise and place in cases. Any re-generation needs a new quote and approval."
+}

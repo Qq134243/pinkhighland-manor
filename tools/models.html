@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><title>模型检查</title>
+<style>body{margin:0;background:#555;color:#fff;font:12px sans-serif}#g{display:grid;grid-template-columns:repeat(6,1fr)}canvas{width:100%;display:block}.c{position:relative}.c b{position:absolute;left:4px;top:2px}</style>
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.js","three/addons/":"../vendor/three/addons/"}}</script></head>
+<body><div id="g"></div><script type="module">
+// 开发用：把每个模型从正面（+Z 方向看过去）渲染一张，检查朝向、比例、减面后的样子。?side=1 看侧面
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const q = new URLSearchParams(location.search); const side = q.get('side');
+const man = await (await fetch('../assets/models.json')).json();
+for (const f of ['works3d', 'props3d']) try { Object.assign(man, await (await fetch(`../assets/${f}.json`)).json()); } catch {}
+const ids = (q.get('ids') || Object.keys(man).join(',')).split(',');
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(300, 300);
+const env = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture;
+const L = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+for (const id of ids) {
+  const s = new THREE.Scene(); s.background = new THREE.Color(0x666666); s.environment = env;
+  s.add(new THREE.DirectionalLight(0xffffff, 1.5).translateX(2).translateY(4).translateZ(3));
+  const g = (await L.loadAsync(`../assets/models/${id}.glb`)).scene; s.add(g);
+  if (q.get('turn')) g.rotation.y = Number(q.get('turn'));
+  const b = new THREE.Box3().setFromObject(g), c = b.getCenter(new THREE.Vector3()), sz = b.getSize(new THREE.Vector3());
+  const R = Math.max(sz.x, sz.y, sz.z);
+  const cam = new THREE.PerspectiveCamera(30, 1, 0.01, 100);
+  cam.position.set(c.x + (side ? R * 2.2 : R * 0.5), c.y + R * 0.35, c.z + (side ? R * 0.3 : R * 2.2)); cam.lookAt(c);
+  // 地面网格 + 原点标记 + 指向 +Z 的红箭头
+  s.add(new THREE.ArrowHelper(new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 0.01, 0), R * 0.6, 0xff0000));
+  r.render(s, cam);
+  const d = document.createElement('div'); d.className = 'c';
+  const img = new Image(); img.src = r.domElement.toDataURL(); img.style.width = '100%';
+  d.append(img); d.insertAdjacentHTML('beforeend', `<b>${id} ${man[id].title || man[id].key || ''} ${sz.x.toFixed(2)}×${sz.y.toFixed(2)}×${sz.z.toFixed(2)}</b>`);
+  document.getElementById('g').append(d);
+}
+document.title = 'done';
+</script></body></html>
