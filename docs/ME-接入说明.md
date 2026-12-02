@@ -81,7 +81,16 @@ serve.mjs                           新增 /api/me-rpc（EVM RPC 中转，白名
 - 上传：`cd tools && node package.mjs`，然后 `hf upload haocheno/pinkhighland-manor dist/hf . --type space`
 - 限制：没有服务器，所以 AI 管家是离线讲解；愿望收件服务（WorkBuddy）不接受 hf.space 的跨域请求，这里愿望只在访客本机漂流，但能存证上链。完整功能看本地运行版（`node serve.mjs`）或演示视频。
 
-## 7. 接下来
+## 7. 演示身份：测试网 ME ID + MetaMask 子账户（12-03 完成）
+
+- 链上规定（me-hub `x/kyc/keeper/msg_server_sub_account.go`）：子账户必须和 ME ID 主账户是**同一把私钥**（链会比对公钥），每个 ME ID 只能绑一个子账户。所以随便新建的 MetaMask 钱包绑不到 ME ID；用户真实的 ME ID 在主网，也不该把它的私钥导进浏览器。
+- 做法：`chain/scripts/demo-identity.js` 生成一把测试网专用私钥（`chain/.env.demo`，不进 git），同一把钥匙对应主账户和子账户；主账户在水龙头「Testnet ME ID」栏领到测试网 ME ID 后，脚本用 cosmjs 签 `MsgCreateSubAccount` 完成绑定。
+- 结果：ME ID **2612024854677**（DID_STATUS_ACTIVE，KYC_LEVEL_TWO，测试网）
+  - 主账户 `me1ffkm62qzrwy705k8e978k6qvs8ejazlgf49dn6`
+  - 子账户（导入 MetaMask 用）`0xc257083Eb6bb7d4B25dCfAdd0FA6BFd27487F3Cb` = `me1cftss04khd75kfwultwslf4l6f6g0u7trwh2ds`
+  - 绑定交易（Hub）：`A940FC2D0C1CAAB1C1BA02436A5D771652CA1581B59F1C90A6B97BB1BE11AFE6`，高度 5638118
+
+## 8. 接下来
 
 1. ~~领测试币，部署~~（12-03 已完成，见第 4 节）。以后重新部署的步骤：
    ```bash
@@ -95,7 +104,7 @@ serve.mjs                           新增 /api/me-rpc（EVM RPC 中转，白名
 3. ~~接前端~~（已完成，见第 5 节）。魔搭版本按合规考虑不放链上功能，`app.py` 不加中转。
 4. **提交材料里的"运行记录"**：部署完把合约地址、部署交易、示例铸造/分账/存证交易填进英文说明第 9 节。
 
-## 8. 没确认的事
+## 9. 没确认的事
 
 - 主网 EVM 的 RPC 和 Chain ID 官方没公开（SDK 里主网没配 EVM），比赛用测试网应该可以，最好在群里确认一句。
 - 水龙头要不要先登录 ME ID、每次给多少，没试过。
