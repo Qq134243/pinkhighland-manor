@@ -1,7 +1,7 @@
 :root {
   --ink: #f3e8d6; --dim: #c9b79c; --gold: #c9a45a; --rose: #c98a8a; --bg: #120d0a; --panel: rgba(22, 15, 11, 0.94);
-  --serif: "Libre Caslon Text", "Songti SC", "Noto Serif SC", "STSong", "Times New Roman", serif;
-  --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font-family: var(--sans); overflow: hidden; -webkit-user-select: none; user-select: none; touch-action: none; }

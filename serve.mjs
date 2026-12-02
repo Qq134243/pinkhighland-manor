@@ -21,15 +21,15 @@ function messages(req) {
   if (!['chat', 'polish'].includes(req.mode)) return null;
   const it = req.item && typeof req.item === 'object' ? req.item : {};
   const item = Object.fromEntries(['id', 'title', 'en', 'kind', 'floor', 'text', 'by', 'year', 'at', 'source'].map((k) => [k, clip(it[k], k === 'text' ? 600 : 80)]));
-  let system = (B.system || []).join('\n') + '\n当前藏品：' + JSON.stringify(item);
+  let system = (B.system || []).join('\n') + '\nCurrent item: ' + JSON.stringify(item);
   if (req.mode === 'chat') {
     const q = clip(req.question, 600).trim(); if (!q) return null;
-    system += '\n庄园藏品目录（名称 · 楼层 · 类别）：' + clip(req.catalogue, 4000) + '\n' + (B.chat_task || '');
+    system += '\nManor catalogue (name · floor · kind): ' + clip(req.catalogue, 4000) + '\n' + (B.chat_task || '');
     const hist = (Array.isArray(req.history) ? req.history : []).slice(-6).filter((m) => m && ['user', 'assistant'].includes(m.role)).map((m) => ({ role: m.role, content: clip(m.content, 600) }));
     return [{ role: 'system', content: system }, ...hist, { role: 'user', content: q }];
   }
   system += '\n' + (B.polish_task || '');
-  return [{ role: 'system', content: system }, { role: 'user', content: '我的观展手记：' + (clip(req.note, 200).trim() || '（还没写，请按藏品名称写一句）') }];
+  return [{ role: 'system', content: system }, { role: 'user', content: 'My visitor note: ' + (clip(req.note, 200).trim() || '(not written yet — please write one line from the item name)') }];
 }
 let lastHit = 0;
 async function butler(req, res) {
@@ -99,4 +99,4 @@ createServer(async (req, res) => {
     res.writeHead(200, { 'Content-Type': TYPES[extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
     res.end(body);
   } catch { res.writeHead(404); res.end('not found'); }
-}).listen(PORT, () => console.log(`PinkHighland 庄园云参观：http://localhost:${PORT}${KEY ? '（AI 管家：已配置令牌）' : ''}`));
+}).listen(PORT, () => console.log(`PinkHighland Manor: http://localhost:${PORT}${KEY ? ' (AI butler: token configured)' : ''}`));

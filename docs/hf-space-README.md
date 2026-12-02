@@ -23,9 +23,9 @@ On top of it, visitors can use **ME Network (testnet)** without leaving the tour
 
 1. Press **Enter the Manor**, then **Begin the Tour**. Walk with WASD and the mouse, or the on-screen joystick on a phone.
 2. Press **H** (or the buttons at the top right) to open the Visitor Companion.
-3. Click **连接钱包 · Connect**. Your wallet is asked to add **ME Network Testnet** (chain ID 400, currency MEC).
+3. Click **Connect Wallet**. Your wallet is asked to add **ME Network Testnet** (chain ID 400, currency MEC).
 4. Get free test MEC at the [ME faucet](https://www.mec.me/en-US/faucet) (2 MEC per day).
-5. Try **支持这件作品** (Support) on an artist's work in the Handbook, **铸造到 ME Network** (Mint) in the Keepsake tab, and the **存证** (Anchor) buttons in Letters of Wishes.
+5. Try **Support This Work** on an artist's work in the Handbook, **Mint on ME Network** in the Keepsake tab, and **Anchor this wish** in Letters of Wishes. If your wallet is bound to an ME ID, the wallet bar shows it and your keepsake card prints it.
 
 ## Contracts (ME Network testnet, EVM chain ID 400)
 

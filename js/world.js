@@ -718,13 +718,13 @@ function guideEasel(ctx, mats, g, x, y, z, rot) {
   k.strokeStyle = '#8a6a3a'; k.lineWidth = 6; k.strokeRect(30, 30, 708, 964); k.lineWidth = 2; k.strokeRect(44, 44, 680, 936);
   k.fillStyle = '#3a2418'; k.textAlign = 'center';
   k.font = 'italic 62px "Libre Caslon Text","Times New Roman",serif'; k.fillText('PinkHighland', 384, 160);
-  k.font = '34px "Songti SC","Noto Serif SC",serif'; k.fillText('庄园云参观 · 导览', 384, 220);
+  k.font = 'italic 36px "Cormorant Garamond", Georgia, serif'; k.fillText('A Guide to the Manor', 384, 220);
   k.fillRect(284, 250, 200, 2);
-  const rows = [['一楼', '大厅 · 壁炉 · 馆藏画作'], ['', '右侧拱门通往螺旋楼梯'], ['二楼', '长廊画廊'], ['', 'Helbron Cedner 的器物与手稿'], ['三楼', '书房与制表室'], ['', '黄铜机械天文仪 · 收藏'], ['地下室', '工坊 · 楼梯厅北侧石阶下行'], ['前院', '三级喷泉 · 帐篷 · 女神像']];
-  k.font = '30px "Songti SC","Noto Serif SC",serif'; let yy = 300;
-  for (const [a, b] of rows) { k.textAlign = 'left'; k.fillStyle = '#7a1f1c'; k.fillText(a, 110, yy); k.fillStyle = '#3a2418'; k.fillText(b, 230, yy); yy += a ? 62 : 72; }
-  k.textAlign = 'center'; k.font = '24px "PingFang SC",sans-serif'; k.fillStyle = '#6a5040';
-  k.fillText('走近画作或藏品，对准后点击 / 按 E 查看介绍', 384, 900); k.fillText('按 M 打开藏品图录与楼层导览', 384, 940);
+  const rows = [['Floor 1', 'Great Hall · Fireplace · Paintings'], ['', 'The right-hand arch leads to the stairs'], ['Floor 2', 'The Long Gallery'], ['', 'Objects & drawings by Helbron Cedner'], ['Floor 3', 'Library & Watchmaker\'s Room'], ['', 'Brass armillary · Antiques'], ['Below', 'Workshop · steps north of the Stair Hall'], ['Outside', 'Fountain · Pavilion · Statue']];
+  let yy = 300;
+  for (const [a, b] of rows) { k.textAlign = 'left'; k.font = 'italic 30px "Cormorant Garamond", Georgia, serif'; k.fillStyle = '#7a1f1c'; k.fillText(a, 96, yy, 120); k.font = '29px "Cormorant Garamond", Georgia, serif'; k.fillStyle = '#3a2418'; k.fillText(b, 230, yy, 470); yy += a ? 62 : 72; }
+  k.textAlign = 'center'; k.font = '24px "Cormorant Garamond", Georgia, serif'; k.fillStyle = '#6a5040';
+  k.fillText('Approach a painting or object, aim at it, then click or press E', 384, 900, 680); k.fillText('Press M for the catalogue and floor guide', 384, 940, 680);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = ctx.aniso || 4;
   const e = new THREE.Group();
   const board = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.2), new THREE.MeshStandardMaterial({ map: t, roughness: 0.8, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.25 }));
@@ -785,17 +785,17 @@ function introPanel(ctx, mats, g, x, y, z, rot, zone) {
   k.strokeStyle = '#b48a43'; k.lineWidth = 4; k.strokeRect(40, 40, 820, 1120);
   k.textAlign = 'center'; k.fillStyle = '#d9c08a';
   k.font = 'italic 60px "Libre Caslon Text","Times New Roman",serif'; k.fillText('Objects by', 450, 190); k.fillText('Helbron Cedner', 450, 270);
-  k.font = '40px "Songti SC","Noto Serif SC",serif'; k.fillStyle = '#efe3cb'; k.fillText('器物与手稿', 450, 350);
+  k.font = '42px "Cormorant Garamond", Georgia, serif'; k.fillStyle = '#efe3cb'; k.fillText('Objects & Drawings', 450, 350);
   k.fillStyle = '#b48a43'; k.fillRect(370, 385, 160, 2);
-  k.font = '29px "Songti SC","Noto Serif SC",serif'; k.fillStyle = '#e6d8bd'; k.textAlign = 'left';
-  const lines = ['拆信刀、短剑、吊坠与项链。', '每一件，先有一张 1:1 的手稿；', '做好以后，成品与手稿放在一起。', '', '材料：石材、乌木、紫檀、珍珠母贝、', '银与宝石。部分部件取自收藏的古董刀具。', '', '墙上是成品与手稿的照片，', '玻璃柜里是按照片复原的立体件。'];
-  let yy = 470; for (const l of lines) { k.fillText(l, 120, yy); yy += 52; }
+  k.font = '31px "Cormorant Garamond", Georgia, serif'; k.fillStyle = '#e6d8bd'; k.textAlign = 'left';
+  const lines = ['Letter openers, daggers, pendants and necklaces.', 'Each piece begins as a 1:1 drawing;', 'once made, it is kept with its drawing.', '', 'Materials: stone, ebony, rosewood,', 'mother-of-pearl, silver and gems. Some parts', 'come from antique knives in the collection.', '', 'On the walls: photographs of pieces and drawings.', 'In the glass cases: 3D pieces rebuilt from photos.'];
+  let yy = 460; for (const l of lines) { k.fillText(l, 110, yy, 680); yy += 52; }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = ctx.aniso || 4;
   const m = new THREE.Mesh(new THREE.PlaneGeometry(1.35, 1.8), new THREE.MeshStandardMaterial({ map: t, roughness: 0.7, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.3 }));
   const cr = Math.cos(rot), sr = Math.sin(rot);
   m.position.set(x + sr * 0.05, y, z + cr * 0.05); m.rotation.y = rot; g.add(m); // 比金框前表面（0.03）再前 2cm，不共面
   const fr = new THREE.Mesh(new THREE.BoxGeometry(1.45, 1.9, 0.04), mats.gold); fr.position.set(x + sr * 0.01, y, z + cr * 0.01); fr.rotation.y = rot; g.add(fr);
-  ctx.inspect.push(inspectBox(ctx, 'intro', 'intro', new THREE.Box3().setFromCenterAndSize(new THREE.Vector3(x, y, z), new THREE.Vector3(0.3 + Math.abs(cr) * 1.4, 1.9, 0.3 + Math.abs(sr) * 1.4)), zone, { data: { title: 'Helbron Cedner 的器物与手稿', en: 'Objects by Helbron Cedner', kind: '展览说明', text: lines.filter(Boolean).join('') } }));
+  ctx.inspect.push(inspectBox(ctx, 'intro', 'intro', new THREE.Box3().setFromCenterAndSize(new THREE.Vector3(x, y, z), new THREE.Vector3(0.3 + Math.abs(cr) * 1.4, 1.9, 0.3 + Math.abs(sr) * 1.4)), zone, { data: { title: 'Objects & Drawings by Helbron Cedner', en: 'Objects by Helbron Cedner', kind: 'Exhibition note', text: lines.filter(Boolean).join(' ') } }));
 }
 
 // ════════ 三楼：书房与制表室 ════════

@@ -1,4 +1,4 @@
-# PinkHighland 庄园（中文对照，仅供自己核对；比赛提交用英文版 HARBOR-project-description.md）
+# PinkHighland 庄园（中文对照 · 旧版，2026-11-22。最新内容以英文版 HARBOR-project-description.md 为准）
 
 **在浏览器里走进一座欧式庄园，并留下真正属于你的东西：纪念卡、愿望和对艺术家的支持，都记录在 ME Network 上。**
 

@@ -5,8 +5,9 @@
 import { launch, sleep } from './cdp.mjs';
 import { mkdirSync, readFileSync } from 'node:fs';
 const out = process.argv[2] || 'out-chain'; mkdirSync(out, { recursive: true });
-const key = (readFileSync(new URL('../chain/.env.test', import.meta.url), 'utf8').match(/TEST_VISITOR_KEY=(\S+)/) || [])[1];
-if (!key) throw new Error('chain/.env.test 里没有 TEST_VISITOR_KEY');
+// KEY_FILE=../chain/.env.demo 可以换成绑定了 ME ID 的演示账户（文件里是 DEMO_KEY=…）
+const key = (readFileSync(new URL(process.env.KEY_FILE || '../chain/.env.test', import.meta.url), 'utf8').match(/(?:TEST_VISITOR_KEY|DEMO_KEY)=(\S+)/) || [])[1];
+if (!key) throw new Error('没有找到测试私钥（chain/.env.test 或 KEY_FILE）');
 const ok = (name, cond, extra = '') => { console.log((cond ? 'ok   ' : 'FAIL ') + name + (extra ? ' — ' + extra : '')); if (!cond) process.exitCode = 1; };
 
 const WALLET = `(() => {
@@ -41,23 +42,23 @@ ok('页面带链上配置', await b.ev('!!(window.PH_CHAIN && window.PH_CHAIN.en
 await b.ev("document.querySelector('[data-cp=story]').click(); true");
 await b.waitFor("!!document.querySelector('.cp-chain-bar')", 20000, '钱包条');
 ok('钱包条出现', true);
-await b.ev("[...document.querySelectorAll('.cp-chain-bar button')].find(x=>/连接钱包/.test(x.textContent)).click(); true");
+await b.ev("[...document.querySelectorAll('.cp-chain-bar button')].find(x=>/Connect Wallet/.test(x.textContent)).click(); true");
 await b.waitFor("/0xcb8f|0x[0-9a-f]{4}/i.test(document.querySelector('.cp-chain-addr')?.textContent||'')", 20000, '地址');
-await b.waitFor("!/查询中/.test(document.querySelector('.cp-chain-bar .cp-chip')?.textContent||'查询中')", 20000, 'ME ID 查询');
+await b.waitFor("!/Looking up/.test(document.querySelector('.cp-chain-bar .cp-chip')?.textContent||'Looking up')", 20000, 'ME ID 查询');
 const bar = await b.ev("document.querySelector('.cp-chain-bar').innerText.replace(/\\n+/g,' | ')");
 ok('钱包已连接 + me1 地址 + ME ID 状态', /me1[0-9a-z]{38}/.test(bar) && /ME ID/.test(bar), bar);
 
 // 1 支持艺术家：手册里选宝石项链
 await b.ev("document.querySelector('.cp-index-list [data-key=\"work-gem-necklace\"]').click(); true"); await sleep(1500);
-await b.waitFor("/链上已有/.test(document.querySelector('.cp-chain-slot-story')?.innerText||'')", 20000, '分账记录');
-const before = await b.ev("document.querySelector('.cp-chain-slot-story').innerText.match(/链上已有 (\\d+) 次/)[1]");
-await b.ev("{const i=document.querySelector('.cp-chain-msg'); i.value='Lovely work — from the HARBOR browser test';} [...document.querySelectorAll('.cp-chain-slot-story button')].find(x=>/支持这件作品/.test(x.textContent)).click(); true");
-await b.waitFor("/谢谢你的支持|没有成功|取消|不够|连不上/.test(document.querySelector('.cp-chain-slot-story .cp-status')?.textContent||'')", 120000, '支持交易');
+await b.waitFor("/On chain so far/.test(document.querySelector('.cp-chain-slot-story')?.innerText||'')", 20000, '分账记录');
+const before = await b.ev("document.querySelector('.cp-chain-slot-story').innerText.match(/On chain so far: (\\d+) supporters/)[1]");
+await b.ev("{const i=document.querySelector('.cp-chain-msg'); i.value='Lovely work — from the HARBOR browser test';} [...document.querySelectorAll('.cp-chain-slot-story button')].find(x=>/Support This Work/.test(x.textContent)).click(); true");
+await b.waitFor("/Thank you!|didn’t go through|cancelled|Not enough|Could not reach/.test(document.querySelector('.cp-chain-slot-story .cp-status')?.textContent||'')", 120000, '支持交易');
 const sup = await b.ev("document.querySelector('.cp-chain-slot-story').innerText");
-ok('支持 0.01 MEC 并当场分账', /谢谢你的支持/.test(sup) && /0\.008/.test(sup), sup.split('\n').filter((l) => /谢谢|交易|链上已有|没有成功/.test(l)).join(' | '));
+ok('支持 0.01 MEC 并当场分账', /Thank you!/.test(sup) && /0\.008/.test(sup), sup.split('\n').filter((l) => /Thank|Transaction|On chain|didn’t/.test(l)).join(' | '));
 // 状态行先出来，链上统计随后按交易所在区块重新读取
-await b.waitFor(`Number((document.querySelector('.cp-chain-slot-story').innerText.match(/链上已有 (\\d+) 次/)||[])[1]) > ${before}`, 30000, '支持次数更新').catch(() => {});
-const after = await b.ev("(document.querySelector('.cp-chain-slot-story').innerText.match(/链上已有 (\\d+) 次/)||[])[1]");
+await b.waitFor(`Number((document.querySelector('.cp-chain-slot-story').innerText.match(/On chain so far: (\\d+) supporters/)||[])[1]) > ${before}`, 30000, '支持次数更新').catch(() => {});
+const after = await b.ev("(document.querySelector('.cp-chain-slot-story').innerText.match(/On chain so far: (\\d+) supporters/)||[])[1]");
 ok('链上支持次数 +1', Number(after) === Number(before) + 1, before + ' → ' + after);
 await b.ev("document.querySelector('.cp-chain-slot-story').scrollIntoView({block:'center'}); true"); await sleep(300);
 await b.shot(`${out}/1-support.jpg`);
@@ -65,10 +66,10 @@ await b.shot(`${out}/1-support.jpg`);
 // 2 纪念卡上链
 await b.ev("[...document.querySelectorAll('.cp-tab')][2].click(); true");
 await b.waitFor('__tour.companion.ready === true', 30000, '纪念卡绘制');
-await b.ev("[...document.querySelectorAll('.cp-card-preview button')].find(x=>/铸造到 ME/.test(x.textContent)).click(); true");
-await b.waitFor("/铸造成功|没有成功|取消|不够|连不上/.test(document.querySelector('.cp-card-preview .cp-chain-box .cp-status')?.textContent||'')", 120000, '铸造交易');
+await b.ev("[...document.querySelectorAll('.cp-card-preview button')].find(x=>/Mint on ME/.test(x.textContent)).click(); true");
+await b.waitFor("/Minted|didn’t go through|cancelled|Not enough|Could not reach/.test(document.querySelector('.cp-card-preview .cp-chain-box .cp-status')?.textContent||'')", 120000, '铸造交易');
 const mint = await b.ev("document.querySelector('.cp-card-preview .cp-chain-box').innerText");
-ok('纪念卡铸造成功', /铸造成功：第 \d+ 张/.test(mint), mint.split('\n').filter((l) => /成功|交易|指纹|没有/.test(l)).join(' | '));
+ok('纪念卡铸造成功', /Minted: manor keepsake No\. \d+/.test(mint), mint.split('\n').filter((l) => /Minted|Transaction|fingerprint|didn’t/.test(l)).join(' | '));
 await b.ev("document.querySelector('.cp-card-preview .cp-chain-box').scrollIntoView({block:'center'}); true"); await sleep(300);
 await b.shot(`${out}/2-keepsake.jpg`);
 
@@ -80,9 +81,9 @@ const wish = 'Browser test wish ' + new Date().toISOString() + ': to walk the lo
 await b.ev(`document.querySelector('.wr-invite button').click(); {const t=document.querySelector('.wr-form textarea'); t.value=${JSON.stringify(wish)}; document.querySelector('.wr-form form').requestSubmit();} true`);
 await b.waitFor("!!document.querySelector('.wr-done .cp-chain-anchor button')", 20000, '愿望存证按钮');
 await b.ev("document.querySelector('.wr-done .cp-chain-anchor button').click(); true");
-await b.waitFor("/已在 ME Network 存证|没有成功|取消|不够|连不上/.test(document.querySelector('.wr-done .cp-chain-anchor')?.textContent||'')", 120000, '愿望存证交易');
+await b.waitFor("/Anchored on ME Network|Confirmed|didn’t go through|cancelled|Not enough|Could not reach/.test(document.querySelector('.wr-done .cp-chain-anchor')?.textContent||'')", 120000, '愿望存证交易');
 const wa = await b.ev("document.querySelector('.wr-done .cp-chain-anchor').innerText");
-ok('愿望存证上链', /已在 ME Network 存证/.test(wa), wa);
+ok('愿望存证上链', /Anchored on ME Network/.test(wa), wa);
 await b.ev("document.querySelector('.wr-done').scrollIntoView({block:'center'}); true"); await sleep(300);
 await b.shot(`${out}/3-wish.jpg`);
 
@@ -92,9 +93,9 @@ const ans = 'Browser test answer ' + Date.now() + ': the longcase clock follows 
 await b.ev(`{const c=__tour.companion; const m={role:'assistant',content:${JSON.stringify(ans)},model:'Qwen/Qwen3-32B'}; c.session(c.current).push(m); c.addMsg(m);} true`);
 ok('AI 回答旁有存证按钮', await b.ev("!!document.querySelector('.cp-log .cp-chain-anchor button')"));
 await b.ev("[...document.querySelectorAll('.cp-log .cp-chain-anchor button')].pop().click(); true");
-await b.waitFor("/已在 ME Network 存证|没有成功|取消|不够|连不上/.test([...document.querySelectorAll('.cp-log .cp-chain-anchor')].pop()?.textContent||'')", 120000, 'AI 存证交易');
+await b.waitFor("/Anchored on ME Network|Confirmed|didn’t go through|cancelled|Not enough|Could not reach/.test([...document.querySelectorAll('.cp-log .cp-chain-anchor')].pop()?.textContent||'')", 120000, 'AI 存证交易');
 const aa = await b.ev("[...document.querySelectorAll('.cp-log .cp-chain-anchor')].pop().innerText");
-ok('AI 回答存证上链（记模型名）', /已在 ME Network 存证/.test(aa) && /Qwen/.test(aa), aa);
+ok('AI 回答存证上链（记模型名）', /Anchored on ME Network/.test(aa) && /Qwen/.test(aa), aa);
 await b.shot(`${out}/4-butler.jpg`);
 
 // 5 离线讲解不出现存证按钮

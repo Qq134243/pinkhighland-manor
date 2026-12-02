@@ -115,7 +115,7 @@ async def _fetch_lfs(oid: str, size: int) -> bytes | None:
         async with httpx.AsyncClient(timeout=timeout, follow_redirects=True) as client:
             reply = await client.post(batch, json=payload, headers=headers)
             if reply.status_code != 200:
-                print(f"PinkHighland: LFS batch 返回 {reply.status_code}", flush=True)
+                print(f"PinkHighland: LFS batch returned {reply.status_code}", flush=True)
                 return None
             action = ((reply.json().get("objects") or [{}])[0].get("actions") or {}).get("download") or {}
             href = action.get("href")
@@ -123,14 +123,14 @@ async def _fetch_lfs(oid: str, size: int) -> bytes | None:
                 return None
             host = (urlparse(href).hostname or "").lower()
             if not any(host == h or host.endswith("." + h) for h in LFS_ALLOWED_HOSTS):
-                print(f"PinkHighland: 拒绝从陌生主机取 LFS 文件 {host}", flush=True)
+                print(f"PinkHighland: refusing to fetch LFS files from unknown host {host}", flush=True)
                 return None
             result = await client.get(href, headers={k: v for k, v in (action.get("header") or {}).items() if v})
             if result.status_code != 200 or (size and len(result.content) != size):
                 return None
             return result.content
     except Exception as exc:  # 网络问题不该让整个服务挂掉
-        print(f"PinkHighland: LFS 取回失败（{type(exc).__name__}）", flush=True)
+        print(f"PinkHighland: LFS fetch failed ({type(exc).__name__})", flush=True)
         return None
 
 
@@ -206,9 +206,9 @@ def _butler_messages(req: dict) -> list[dict] | None:
     item = {k: _clip(item.get(k), 600 if k == "text" else 80) for k in ("id", "title", "en", "kind", "floor", "text", "by", "year", "at", "source")}
     catalogue = _clip(req.get("catalogue"), 4000)
     system = "\n".join(_BUTLER.get("system", []))
-    system += "\n当前藏品：" + _json.dumps(item, ensure_ascii=False)
+    system += "\nCurrent item: " + _json.dumps(item, ensure_ascii=False)
     if mode == "chat":
-        system += "\n庄园藏品目录（名称 · 楼层 · 类别）：" + catalogue + "\n" + _BUTLER.get("chat_task", "")
+        system += "\nManor catalogue (name · floor · kind): " + catalogue + "\n" + _BUTLER.get("chat_task", "")
         history = []
         for m in (req.get("history") or [])[-6:]:
             if isinstance(m, dict) and m.get("role") in ("user", "assistant"):
@@ -219,7 +219,7 @@ def _butler_messages(req: dict) -> list[dict] | None:
         return [{"role": "system", "content": system}, *history, {"role": "user", "content": question}]
     system += "\n" + _BUTLER.get("polish_task", "")
     note = _clip(req.get("note"), 200).strip()
-    return [{"role": "system", "content": system}, {"role": "user", "content": "我的观展手记：" + (note or "（还没写，请按藏品名称写一句）")}]
+    return [{"role": "system", "content": system}, {"role": "user", "content": "My visitor note: " + (note or "(not written yet — please write one line from the item name)")}]
 
 
 async def _butler(scope, receive, send) -> None:
@@ -286,7 +286,7 @@ async def _butler(scope, receive, send) -> None:
                     payload.pop("chat_template_kwargs", None)
                     r = await http.post(base + "/chat/completions", json=payload, headers={"Authorization": "Bearer " + key})
                 if r.status_code in (401, 403):
-                    print("PinkHighland 管家：魔搭令牌无效，或账号没绑定阿里云。", flush=True)
+                    print("PinkHighland butler: the ModelScope token is invalid, or the account is not linked to Alibaba Cloud.", flush=True)
                     await reply(200, {"ok": False, "offline": True, "error": "auth"})
                     return
                 if r.status_code != 200:
@@ -302,7 +302,7 @@ async def _butler(scope, receive, send) -> None:
             except (httpx.HTTPError, ValueError, KeyError, IndexError) as exc:
                 last = f"{model}: {type(exc).__name__}"
                 _butler_cool[model] = _time.time() + 60
-    print("PinkHighland 管家：模型都没有回答 " + last, flush=True)
+    print("PinkHighland butler: no model answered " + last, flush=True)
     await reply(200, {"ok": False, "offline": True, "error": "upstream"})
 
 
@@ -342,8 +342,8 @@ class SiteMiddleware:
                 await Response(inline, media_type=MEDIA_TYPES[suffix], headers=headers)(scope, receive, send)
             else:
                 await PlainTextResponse(
-                    "这个文件在仓库里还是 Git LFS 指针，自动取回失败。"
-                    "请用 git（已装 git-lfs）推送真实文件，或设置环境变量 PH_LFS_BATCH_URL。",
+                    "This file is still a Git LFS pointer in the repository and could not be fetched automatically. "
+                    "Push the real file with git (with git-lfs installed), or set the PH_LFS_BATCH_URL environment variable.",
                     status_code=503,
                 )(scope, receive, send)
             return
@@ -361,7 +361,7 @@ SHELL_CSS = (
     "</style>"
 )
 FRAME = (
-    '<iframe src="site/index.html" title="PinkHighland 庄园云参观" allow="fullscreen; autoplay; gamepad" allowfullscreen '
+    '<iframe src="site/index.html" title="PinkHighland Manor" allow="fullscreen; autoplay; gamepad" allowfullscreen '
     'style="position:fixed;inset:0;display:block;width:100%;height:100%;border:0;z-index:2147483647;background:#120d0a"></iframe>'
 )
 
@@ -370,7 +370,7 @@ def create_app():
     import gradio as gr
     from fastapi import FastAPI
 
-    with gr.Blocks(title="PinkHighland 庄园云参观") as demo:
+    with gr.Blocks(title="PinkHighland Manor") as demo:
         gr.HTML(SHELL_CSS + FRAME)
     application = gr.mount_gradio_app(FastAPI(), demo, path="/")
     application.add_middleware(SiteMiddleware)
@@ -384,9 +384,9 @@ if __name__ == "__main__":
 
     missing = [p for p in ("index.html", "assets/models.json", "vendor/three/three.module.js") if not (ROOT / p).is_file()]
     if missing:
-        print("PinkHighland: 缺少文件 " + ", ".join(missing) + "（请确认整个目录都上传了）", flush=True)
+        print("PinkHighland: missing files " + ", ".join(missing) + " (make sure the whole folder was uploaded)", flush=True)
     pointers = [p for p in (ROOT / "assets").rglob("*") if p.is_file() and _is_pointer(p)]
     if pointers:
-        print(f"PinkHighland: 发现 {len(pointers)} 个 LFS 指针文件，首次访问时会尝试自动取回"
-              f"（仓库地址：{_lfs_batch_url() or '未知，请设置 PH_LFS_BATCH_URL'}）", flush=True)
+        print(f"PinkHighland: found {len(pointers)} LFS pointer files; they will be fetched on first access "
+              f"(repository: {_lfs_batch_url() or 'unknown, set PH_LFS_BATCH_URL'})", flush=True)
     uvicorn.run(app, host="0.0.0.0", port=PORT)

@@ -27,7 +27,7 @@ const ABI = {
     'function verify(bytes32 contentHash) view returns (bool found, tuple(address author, uint64 anchoredAt, uint8 kind, string ref) record)',
   ],
 };
-const ROLE = { artist: '艺术家', manor: '庄园', curator: '策展人' };
+const ROLE = { artist: 'artist', manor: 'manor', curator: 'curator' };
 const AMOUNTS = ['0.01', '0.05', '0.1'];
 
 function el(tag, cls, text, parent) {
@@ -70,11 +70,11 @@ async function fresh(read, accept, tries = 12) {
 
 function friendly(err) {
   const code = err?.code, msg = String(err?.shortMessage || err?.info?.error?.message || err?.message || err || '');
-  if (code === 4001 || code === 'ACTION_REJECTED' || /user rejected|denied/i.test(msg)) return '你在钱包里取消了这次操作。';
-  if (/insufficient funds/i.test(msg)) return '钱包里的测试网 MEC 不够付这笔。可以到 ME 水龙头免费领（每天 2 MEC）。';
-  if (/AlreadyAnchored/.test(msg)) return '这段内容已经存证过了。';
-  if (/network|fetch|timeout|ECONN/i.test(msg)) return '连不上 ME 测试网，请检查网络后再试。';
-  return '没有成功：' + msg.slice(0, 120);
+  if (code === 4001 || code === 'ACTION_REJECTED' || /user rejected|denied/i.test(msg)) return 'You cancelled this in your wallet.';
+  if (/insufficient funds/i.test(msg)) return 'Not enough test MEC in your wallet. The ME faucet gives 2 MEC a day, free.';
+  if (/AlreadyAnchored/.test(msg)) return 'This has already been anchored.';
+  if (/network|fetch|timeout|ECONN/i.test(msg)) return 'Could not reach the ME testnet. Please check your connection and try again.';
+  return 'That didn’t go through: ' + msg.slice(0, 120);
 }
 
 export class ManorChain {
@@ -170,21 +170,21 @@ export class ManorChain {
     const right = el('div', 'cp-chain-acts', null, bar);
     const render = () => {
       left.replaceChildren(); right.replaceChildren();
-      el('span', 'cp-chain-net', 'ME Network · 测试网', left);
+      el('span', 'cp-chain-net', 'ME Network · Testnet', left);
       if (!this.account) {
-        el('span', 'cp-fine', this.wallet ? '连接钱包后，可以把纪念卡、愿望和支持记录在链上。' : '要用链上功能，请先安装浏览器钱包（如 MetaMask）。', left);
-        if (this.wallet) btn('连接钱包 · Connect', right, () => this.connect().catch((e) => { status.textContent = friendly(e); }), 'cp-btn cp-primary');
-        else { const a = el('a', 'cp-pill', '测试网参数与水龙头', right); a.href = this.cfg.faucet; a.target = '_blank'; a.rel = 'noopener'; }
+        el('span', 'cp-fine', this.wallet ? 'Connect a wallet to record keepsakes, wishes and patronage on chain.' : 'To use the on-chain features, install a browser wallet such as MetaMask.', left);
+        if (this.wallet) btn('Connect Wallet', right, () => this.connect().catch((e) => { status.textContent = friendly(e); }), 'cp-btn cp-primary');
+        else { const a = el('a', 'cp-pill', 'Testnet & faucet', right); a.href = this.cfg.faucet; a.target = '_blank'; a.rel = 'noopener'; }
       } else {
         el('b', 'cp-chain-addr', short(this.account), left).title = this.account;
         el('span', 'cp-fine', toMeAddress(this.account), left);
         const id = el('span', 'cp-chip', '', left);
-        if (this.meId === undefined) id.textContent = 'ME ID 查询中…';
-        else if (this.meId === null) { id.textContent = 'ME ID 暂时查不到'; id.classList.add('off'); }
+        if (this.meId === undefined) id.textContent = 'Looking up ME ID…';
+        else if (this.meId === null) { id.textContent = 'ME ID unavailable'; id.classList.add('off'); }
         else if (this.meId.bound) id.textContent = 'ME ID ✓ ' + this.meId.did;
-        else { id.textContent = '未绑定 ME ID'; id.classList.add('off'); }
-        btn('切换账户', right, () => this.switchAccount().catch((e) => { status.textContent = friendly(e); }), 'cp-pill');
-        const a = el('a', 'cp-pill', '领测试 MEC', right); a.href = this.cfg.faucet; a.target = '_blank'; a.rel = 'noopener';
+        else { id.textContent = 'No ME ID bound'; id.classList.add('off'); }
+        btn('Switch Account', right, () => this.switchAccount().catch((e) => { status.textContent = friendly(e); }), 'cp-pill');
+        const a = el('a', 'cp-pill', 'Get test MEC', right); a.href = this.cfg.faucet; a.target = '_blank'; a.rel = 'noopener';
       }
     };
     const status = el('p', 'cp-status cp-chain-status', '', parent);
@@ -202,31 +202,31 @@ export class ManorChain {
   // getCard() → { key, canvas, note }；铸造的是卡面 PNG 与手记的哈希，原文不上链
   mountKeepsake(parent, getCard) {
     const box = el('div', 'cp-chain-box', null, parent);
-    el('p', 'cp-chain-h', '链上纪念卡 · On-chain keepsake', box);
-    el('p', 'cp-fine', '在 ME Network 上铸造一张不可转让的「到访证明」。链上只记卡面图片和手记的指纹（哈希），手记原文不会公开。', box);
-    const go = btn('铸造到 ME Network', box, null, 'cp-btn cp-primary');
+    el('p', 'cp-chain-h', 'On-chain Keepsake', box);
+    el('p', 'cp-fine', 'Mint a non-transferable proof of your visit on ME Network. Only fingerprints (hashes) of the card image and your note go on chain; your words stay private. If your wallet is bound to an ME ID, it is printed on the card.', box);
+    const go = btn('Mint on ME Network', box, null, 'cp-btn cp-primary');
     const out = el('div', '', null, box);
     const st = el('p', 'cp-status', '', box);
     go.addEventListener('click', async () => {
       const c = getCard(); if (!c || !c.canvas) return;
-      go.disabled = true; st.textContent = '正在准备卡面指纹…'; out.replaceChildren();
+      go.disabled = true; st.textContent = 'Preparing the card’s fingerprint…'; out.replaceChildren();
       try {
         const E = await this.lib();
         const png = await new Promise((res) => c.canvas.toBlob(res, 'image/png'));
         const imageHash = E.keccak256(new Uint8Array(await png.arrayBuffer()));
         const noteHash = E.keccak256(E.toUtf8Bytes(String(c.note || '')));
         const k = await this.contract('ManorKeepsake', await this.signer());
-        st.textContent = '请在钱包里确认。';
+        st.textContent = 'Please confirm in your wallet.';
         const tx = await k.mint(c.key, imageHash, noteHash);
-        st.textContent = '已发送，等待 ME Network 确认…';
+        st.textContent = 'Sent. Waiting for ME Network to confirm…';
         const r = await tx.wait();
         const ev = r.logs.map((l) => { try { return k.interface.parseLog(l); } catch { return null; } }).find((x) => x && x.name === 'KeepsakeMinted');
         const id = ev ? ev.args.tokenId.toString() : '?';
         const kr = await this.contract('ManorKeepsake');
         const count = await fresh(() => kr.balanceOf(this.account, { blockTag: r.blockNumber }), (n) => n > 0n);
-        st.textContent = `铸造成功：第 ${id} 张庄园纪念卡。你已收藏 ${count} 张。`;
-        this.txLine(out, '交易', r.hash);
-        el('p', 'cp-fine', '卡面指纹 ' + short(imageHash) + ' · 手记指纹 ' + short(noteHash), out);
+        st.textContent = `Minted: manor keepsake No. ${id}. You now hold ${count}.`;
+        this.txLine(out, 'Transaction', r.hash);
+        el('p', 'cp-fine', 'Card fingerprint ' + short(imageHash) + ' · note fingerprint ' + short(noteHash), out);
       } catch (e) { st.textContent = friendly(e); }
       finally { go.disabled = false; }
     });
@@ -241,30 +241,30 @@ export class ManorChain {
   }
   mountSupport(parent) {
     const box = el('div', 'cp-chain-box', null, parent); box.hidden = true;
-    el('p', 'cp-chain-h', '支持艺术家 · Support the artist', box);
+    el('p', 'cp-chain-h', 'Support the Artist', box);
     const rule = el('p', 'cp-fine', '', box);
     const stats = el('p', 'cp-fine', '', box);
     const row = el('div', 'cp-actions', null, box);
     let amount = AMOUNTS[0];
     const pills = AMOUNTS.map((v) => { const b = btn(v + ' MEC', row, () => { amount = v; pills.forEach((p) => p.classList.toggle('on', p === b)); }, 'cp-pill'); return b; });
     pills[0].classList.add('on');
-    const msg = el('input', 'cp-input cp-chain-msg', null, box); msg.maxLength = 60; msg.placeholder = '留一句话给艺术家（可留空，会公开记在链上）';
-    const go = btn('支持这件作品', box, null, 'cp-btn cp-primary');
+    const msg = el('input', 'cp-input cp-chain-msg', null, box); msg.maxLength = 60; msg.placeholder = 'A line for the artist (optional; recorded publicly on chain)';
+    const go = btn('Support This Work', box, null, 'cp-btn cp-primary');
     const out = el('div', '', null, box);
     const st = el('p', 'cp-status', '', box);
-    const roles = (this.cfg.splitRoles || []).map((r, i) => `${ROLE[r] || r} ${(this.cfg.splitBps[i] / 100)}%`).join(' · ');
+    const roles = (this.cfg.splitRoles || []).map((r, i) => `${ROLE[r] || r} ${(this.cfg.splitBps[i] / 100)}%`).join(', ');
     const api = {
       show: async (entry) => {
         this._supportKey = entry && this.hasSplit(entry.key) ? entry.key : null;
         box.hidden = !this._supportKey; out.replaceChildren(); st.textContent = '';
         if (!this._supportKey) return;
-        rule.textContent = `用测试网 MEC 支持《${entry.short}》。付款当场由合约分给：${roles}。`;
-        stats.textContent = '正在读取链上记录…';
+        rule.textContent = `Support “${entry.short}” with test MEC. The contract splits your payment on the spot: ${roles}.`;
+        stats.textContent = 'Reading the on-chain record…';
         const key = this._supportKey;
         try {
           const E = await this.lib(); const s = await this.splitInfo(key);
-          if (key === this._supportKey) stats.textContent = `链上已有 ${s.count} 次支持，累计 ${E.formatEther(s.total)} MEC。`;
-        } catch { if (key === this._supportKey) stats.textContent = '暂时读不到链上记录。'; }
+          if (key === this._supportKey) stats.textContent = `On chain so far: ${s.count} supporters, ${E.formatEther(s.total)} MEC in total.`;
+        } catch { if (key === this._supportKey) stats.textContent = 'The on-chain record is unavailable just now.'; }
       },
     };
     go.addEventListener('click', async () => {
@@ -274,17 +274,17 @@ export class ManorChain {
         const E = await this.lib();
         const prev = await this.splitInfo(key).then((x) => x.count).catch(() => -1n);
         const sp = await this.contract('PatronageSplitter', await this.signer());
-        st.textContent = '请在钱包里确认。';
+        st.textContent = 'Please confirm in your wallet.';
         const tx = await sp.support(key, msg.value.trim().slice(0, 60), { value: E.parseEther(amount) });
-        st.textContent = '已发送，等待 ME Network 确认…';
+        st.textContent = 'Sent. Waiting for ME Network to confirm…';
         const r = await tx.wait();
         const logs = r.logs.map((l) => { try { return sp.interface.parseLog(l); } catch { return null; } }).filter((x) => x && (x.name === 'Paid' || x.name === 'Owed'));
-        const parts = logs.map((x, i) => `${ROLE[this.cfg.splitRoles[i]] || '收款人'} ${E.formatEther(x.args.amount)}`).join(' + ');
-        st.textContent = `谢谢你的支持！${amount} MEC 已当场分账：${parts} MEC。`;
-        this.txLine(out, '交易', r.hash);
+        const parts = logs.map((x, i) => `${ROLE[this.cfg.splitRoles[i]] || 'payee'} ${E.formatEther(x.args.amount)}`).join(' + ');
+        st.textContent = `Thank you! ${amount} MEC was split on the spot: ${parts} MEC.`;
+        this.txLine(out, 'Transaction', r.hash);
         msg.value = '';
         const s = await fresh(() => this.splitInfo(key, r.blockNumber), (x) => prev < 0n || x.count > prev);
-        if (s) stats.textContent = `链上已有 ${s.count} 次支持，累计 ${E.formatEther(s.total)} MEC。`;
+        if (s) stats.textContent = `On chain so far: ${s.count} supporters, ${E.formatEther(s.total)} MEC in total.`;
       } catch (e) { st.textContent = friendly(e); }
       finally { go.disabled = false; }
     });
@@ -297,26 +297,26 @@ export class ManorChain {
     const [found, rec] = await (await this.contract('ProvenanceRegistry')).verify(h, { blockTag });
     return { hash: h, found, at: found ? new Date(Number(rec.anchoredAt) * 1000) : null, ref: found ? rec.ref : '' };
   }
-  mountAnchor(parent, text, kind, ref = '', label = '上链存证') {
+  mountAnchor(parent, text, kind, ref = '', label = 'Anchor on Chain') {
     const wrap = el('span', 'cp-chain-anchor', null, parent);
     const b = btn(label, wrap, null, 'cp-pill');
     const st = el('span', 'cp-fine', '', wrap);
     const done = (v) => {
       b.hidden = true; st.replaceChildren();
-      st.append(v && v.found ? '✓ 已在 ME Network 存证 ' + v.at.toLocaleString() + (v.ref ? ' · ' + v.ref : '') : '✓ 交易已确认，存证记录稍后可查');
+      st.append(v && v.found ? '✓ Anchored on ME Network, ' + v.at.toLocaleString('en-GB') + (v.ref ? ' · ' + v.ref : '') : '✓ Confirmed; the record will be readable shortly');
     };
     b.addEventListener('click', async () => {
-      b.disabled = true; st.textContent = ' 检查中…';
+      b.disabled = true; st.textContent = ' Checking…';
       try {
         const v = await this.verify(text);
         if (v.found) { done(v); return; }
         const reg = await this.contract('ProvenanceRegistry', await this.signer());
-        st.textContent = ' 请在钱包里确认…';
+        st.textContent = ' Please confirm in your wallet…';
         const tx = await reg.anchor(v.hash, kind, String(ref).slice(0, 96));
-        st.textContent = ' 等待确认…';
+        st.textContent = ' Waiting for confirmation…';
         const r = await tx.wait();
         done(await fresh(() => this.verify(text, r.blockNumber), (x) => x.found));
-        const a = el('a', '', ' 交易 ' + short(r.hash), st); a.href = this.txUrl(r.hash); a.target = '_blank'; a.rel = 'noopener';
+        const a = el('a', '', ' tx ' + short(r.hash), st); a.href = this.txUrl(r.hash); a.target = '_blank'; a.rel = 'noopener';
       } catch (e) { st.textContent = ' ' + friendly(e); b.disabled = false; }
     });
     return wrap;
@@ -345,10 +345,10 @@ function install() {
     const rows = [];
     const q = { select() { return q; }, eq() { return q; }, order() { return q; }, limit: async () => ({ data: rows.slice() }), insert: async (r) => { rows.unshift(r); return { error: null }; } };
     P.cloud = function () { return (this._cloud = this._cloud || { database: { from: () => q } }); };
-    wrap('loadPublic', function () { if (!this.publicLetters.length) this.pubStatus.textContent = '这个海外演示站连不上愿望收件服务，河上是灵感示例。你寄出的愿望只在这台设备上漂流，可以把它的指纹存证到 ME Network。'; });
+    wrap('loadPublic', function () { if (!this.publicLetters.length) this.pubStatus.textContent = 'This demo site can’t reach the wish service, so the river carries sample wishes. Yours will float only on this device, and you can anchor its fingerprint on ME Network.'; });
   }
   wrap('build', function () {
-    this.chain = chain;
+    this.chain = chain; chain.companion = this;
     const head = this.root.querySelector('.cp-head');
     const slot = el('div', 'cp-chain-slot'); head.after(slot); chain.mountBar(slot);
     const acts = this.views.get('story').querySelector('.cp-stage .cp-actions');
@@ -358,15 +358,26 @@ function install() {
       () => ({ key: this.cardKey, canvas: this.ready ? this.canvas : null, note: this.note(this.cardKey).note }));
   });
   wrap('renderStory', function () { this.chainSupport?.show(this.entry(this.current)); });
+  // 纪念卡左下角印上 ME ID（钱包绑定了 ME ID 时）。卡面指纹在铸造时上链，ME ID 也就跟着这张卡留在链上
+  wrap('drawCard', function (ok) {
+    const id = chain.meId;
+    if (!ok || !id || !id.bound || !this.canvas) return;
+    const g = this.canvas.getContext('2d');
+    g.save(); g.textAlign = 'left';
+    g.fillStyle = '#e8c791'; g.font = '600 15px "Cinzel", Georgia, serif'; g.fillText('ME ID · ' + id.did, 60, 1503, 200);
+    g.fillStyle = 'rgba(214,190,150,.85)'; g.font = '400 10px "Cinzel", Georgia, serif'; g.fillText('VERIFIED ON ME NETWORK', 60, 1521, 200);
+    g.restore();
+  });
+  chain.onChange(() => { const c = chain.companion; if (c && c.isOpen && c.tab === 'keepsake') c.drawCard(); });
   // 真 AI 的回答可以存证（记下模型名）；离线讲解只是馆方资料，不存证
-  wrap('addMsg', function (p, [m]) { if (p && m && m.role === 'assistant' && !m.offline && m.model) chain.mountAnchor(p, m.content, 2, m.model, '把这段回答存证上链'); });
+  wrap('addMsg', function (p, [m]) { if (p && m && m.role === 'assistant' && !m.offline && m.model) chain.mountAnchor(p, m.content, 2, m.model, 'Anchor this answer on chain'); });
   wrap('wishSent', function () {
     if (!this.pending) return;
     if (localWishes) {
-      this.pubStatus.textContent = '你的愿望正在你这里的河上漂流（演示站不会把它寄进公开列表）。';
-      const p = this.wishDone.querySelector('p'); if (p) p.textContent = '这个海外演示站不会把愿望寄进公开列表，它只在你这台设备上漂流。你可以把它的指纹存证到 ME Network：原文不上链，只证明这封愿望在这一刻存在过。';
+      this.pubStatus.textContent = 'Your wish is floating on your river (this demo site doesn’t post it to the public list).';
+      const p = this.wishDone.querySelector('p'); if (p) p.textContent = 'This demo site doesn’t post wishes to the public list; yours floats only on this device. You can anchor its fingerprint on ME Network: the words stay off chain, but the record proves this wish existed at this moment.';
     }
-    chain.mountAnchor(this.wishDone, this.pending.content, 1, '', '把这封愿望存证上链 · ME Network');
+    chain.mountAnchor(this.wishDone, this.pending.content, 1, '', 'Anchor this wish on ME Network');
   });
   window.__manorChain = chain;
 }

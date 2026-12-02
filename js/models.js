@@ -23,12 +23,12 @@ export class Models {
     const got = {};
     const report = () => onProgress && onProgress(Object.values(got).reduce((a, b) => a + b, 0), total);
     await Promise.all(ids.map((id) => new Promise((res) => {
-      const m = this.manifest[id]; if (!m) { console.warn('清单里没有模型', id); return res(); }
+      const m = this.manifest[id]; if (!m) { console.warn('Model missing from manifest', id); return res(); }
       const file = m.file || `assets/models/${id}.glb`;
       this.loader.load(file, (gltf) => {
         got[id] = m.bytes; report();
         this.scenes[id] = this.prepare(gltf.scene, id); res();
-      }, (e) => { got[id] = Math.min(e.loaded, m.bytes); report(); }, (err) => { console.error('模型加载失败', id, err); got[id] = m.bytes; report(); res(); });
+      }, (e) => { got[id] = Math.min(e.loaded, m.bytes); report(); }, (err) => { console.error('Model failed to load', id, err); got[id] = m.bytes; report(); res(); });
     })));
   }
   // 物理材质换成标准材质（省一大截片元着色），玻璃保持透明且不写深度

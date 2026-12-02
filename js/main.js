@@ -199,7 +199,7 @@ async function boot() {
   buildWorld(ctx);
   fillCases(ctx, models, inspectBox);
   models.flush();
-  for (const [k, g] of Object.entries(ctx.groups)) { const r = mergeStatic(g); console.log('合并', k, r.merged, '→', r.meshes); }
+  for (const [k, g] of Object.entries(ctx.groups)) { const r = mergeStatic(g); console.log('merged', k, r.merged, '→', r.meshes); }
   // 等画作贴图到齐（最多 20 秒）
   const t0 = performance.now();
   while (texDone < ctx.texCount && performance.now() - t0 < 20000) await new Promise((r) => setTimeout(r, 100));

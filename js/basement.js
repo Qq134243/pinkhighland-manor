@@ -11,8 +11,8 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { toolMats, wrench, adjustable, hammer, pliers, caliper, gear, vise, oilCan, screwdriver, file } from './tools3d.js';
 
 const TOOL_TEXT = {
-  set1: { title: '扳手与量具', en: 'Spanners and gauges', kind: '工坊 · 工具', text: '一组开口梅花两用扳手按尺寸排开，旁边是游标卡尺、活动扳手和两只铜齿轮。' },
-  set2: { title: '钳工工具', en: 'Bench tools', kind: '工坊 · 工具', text: '锤子、钳子、螺丝刀、锉刀与一只小油壶，都是钳工台上天天用到的东西。' },
+  set1: { title: 'Spanners and Gauges', en: 'Spanners and gauges', kind: 'Workshop · Tools', text: 'A set of combination spanners laid out by size, beside a vernier calliper, an adjustable spanner and two brass gears.' },
+  set2: { title: 'Bench Tools', en: 'Bench tools', kind: 'Workshop · Tools', text: 'Hammer, pliers, screwdrivers, files and a small oil can: the everyday things of a fitter\'s bench.' },
 };
 
 export const FB = -5.1;            // 地下室地面
@@ -307,7 +307,7 @@ function spannerFrame(ctx, g, x, y, z, TM, zone, h) {
   const light = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.0, 8), ctx.mats.brass); light.rotation.z = PI / 2; light.position.set(x, y + H / 2 + 0.2, z + 0.22); g.add(light);
   ctx.glows.add(new THREE.Vector3(x, y + H / 2 + 0.15, z + 0.24), 0.4, 0xffd9a0, 1);
   ctx.inspect.push(h.inspectBox(ctx, 'intro', 'spanner-frame', new THREE.Box3().setFromCenterAndSize(new THREE.Vector3(x, y, z + 0.1), new THREE.Vector3(W + 0.2, H + 0.2, 0.4)), zone,
-    { data: { title: '扳手陈列板', en: 'Spanners on the wall', kind: '工坊 · 工具', text: '金框深绿底板上，八把开口梅花扳手由小到大排开，右上角挂一把游标卡尺。' } }));
+    { data: { title: 'Spanners on the Wall', en: 'Spanners on the wall', kind: 'Workshop · Tools', text: 'Eight combination spanners, smallest to largest, on a dark green board in a gilt frame, with a vernier calliper hung at the top right.' } }));
 }
 // 工作台上的工具（小件）
 function benchTools(g, iron, brass, wood, x, y, z, rot = 0, TM) {
@@ -380,5 +380,5 @@ function masterBench(ctx, g, x, z, zone, h, TM) {
   ctx.models.many('A11', { pos: [x + 1.1, FB + H, z - 0.35], rot: -0.5, group: g });
   lampGlow(ctx, x + 1.1, FB + H + 0.4, z - 0.35, zone, 4);
   ctx.inspect.push(h.inspectBox(ctx, 'intro', 'master-bench', new THREE.Box3().setFromCenterAndSize(new THREE.Vector3(x, FB + 1.0, z), new THREE.Vector3(L, 0.6, D)), zone,
-    { data: { title: '主工作台', en: 'The workbench', kind: '工坊', text: '厚木台面上铺着皮垫，一端装着台钳，台面上散放着扳手、游标卡尺、铜齿轮、锤子和油壶。' } }));
+    { data: { title: 'The Workbench', en: 'The workbench', kind: 'Workshop', text: 'A thick wooden top laid with a leather mat and a vice at one end; spanners, a vernier calliper, brass gears, a hammer and an oil can lie scattered across it.' } }));
 }

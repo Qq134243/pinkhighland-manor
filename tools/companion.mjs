@@ -19,7 +19,7 @@ ok('手册藏品数', n > 30, n + ' 件');
 const book = await b.ev("__tour.companion.collection().map(e=>({k:e.key,t:e.type,z:e.zone,kind:e.kind,img:!!e.img,s:!!e.scene}))");
 console.log('     手册：', book.length, '件 —', book.filter(x=>x.t==='work').length, '件作品照片,', book.filter(x=>x.t==='art').length, '幅藏画,', book.filter(x=>x.t==='object').length, '件 3D：', book.filter(x=>x.t==='object').map(x=>x.k).join(' '));
 ok('手册里没有工坊 / 工具 / 说明牌 / 家徽', !book.some(x => x.z==='b1' || x.t==='intro' || /^crest/.test(x.k)));
-ok('3D 只留古董和藏品', book.filter(x=>x.t==='object').every(x=>/古董|藏品/.test(x.kind)));
+ok('3D 只留古董和藏品', book.filter(x=>x.t==='object').every(x=>/antique|mechanical/i.test(x.kind)));
 ok('每件都有影像', book.every(x=>x.img||x.s));
 const all = await b.ev("__tour.companion.entries().filter(e=>e.type==='work'||e.type==='art').filter(e=>!/^crest/.test(e.key)).length");
 ok('有图片的作品与藏画全部保留', book.filter(x=>x.t!=='object').length === all, all + ' 件');
@@ -39,21 +39,21 @@ await b.shot(`${out}/1b-handbook-work.jpg`);
 // 2 管家（本地没有令牌 → 离线讲解）
 await b.ev("[...document.querySelectorAll('.cp-tab')][1].click(); true"); await sleep(800);
 await b.ev("{const s=document.querySelector('.cp-v-chat select'); s.value='X-A03'; s.dispatchEvent(new Event('change'));} true");
-await b.ev("{const t=document.querySelector('.cp-v-chat textarea'); t.value='它是古董吗？'; document.querySelector('.cp-v-chat form').requestSubmit();} true"); await sleep(1500);
+await b.ev("{const t=document.querySelector('.cp-v-chat textarea'); t.value='Is it an antique?'; document.querySelector('.cp-v-chat form').requestSubmit();} true"); await sleep(1500);
 const a1 = await b.ev("[...document.querySelectorAll('.cp-log .cp-butler p')].pop().textContent");
-ok('管家回答（古董）', /圣杯|镀金|馆方资料/.test(a1), a1.slice(0, 60));
+ok('管家回答（古董）', /chalice|gilt|curator/i.test(a1), a1.slice(0, 60));
 await sleep(2800);
-await b.ev("{const t=document.querySelector('.cp-v-chat textarea'); t.value='台球桌在哪一层？'; document.querySelector('.cp-v-chat form').requestSubmit();} true"); await sleep(1500);
+await b.ev("{const t=document.querySelector('.cp-v-chat textarea'); t.value='Which floor is the billiard table on?'; document.querySelector('.cp-v-chat form').requestSubmit();} true"); await sleep(1500);
 const a2 = await b.ev("[...document.querySelectorAll('.cp-log .cp-butler p')].pop().textContent");
-ok('管家回答（位置）', /三楼/.test(a2), a2.slice(0, 60));
+ok('管家回答（位置）', /second floor|Library/i.test(a2), a2.slice(0, 60));
 await sleep(2800);
-await b.ev("{const t=document.querySelector('.cp-v-chat textarea'); t.value='明天天气怎么样'; document.querySelector('.cp-v-chat form').requestSubmit();} true"); await sleep(1200);
+await b.ev("{const t=document.querySelector('.cp-v-chat textarea'); t.value='What is the weather like tomorrow?'; document.querySelector('.cp-v-chat form').requestSubmit();} true"); await sleep(1200);
 const a3 = await b.ev("[...document.querySelectorAll('.cp-log .cp-butler p')].pop().textContent");
-ok('管家拒答无关问题', /超出/.test(a3));
+ok('管家拒答无关问题', /beyond what I can/i.test(a3));
 await b.shot(`${out}/2-butler.jpg`);
 // 3 纪念卡
 await b.ev("[...document.querySelectorAll('.cp-tab')][2].click(); true"); await sleep(2500);
-await b.ev("{const i=document.querySelector('.cp-v-keepsake input'); i.value='测试署名'; i.dispatchEvent(new Event('input'));} true"); await sleep(800);
+await b.ev("{const i=document.querySelector('.cp-v-keepsake input'); i.value='Test Visitor'; i.dispatchEvent(new Event('input'));} true"); await sleep(800);
 ok('纪念卡已绘制', await b.ev('__tour.companion.ready === true'));
 await b.shot(`${out}/3-card.jpg`);
 await b.ev("{const c=document.querySelector('.cp-canvas'); window.__card=c.toDataURL('image/jpeg',.85);} true");
@@ -79,8 +79,8 @@ if (pos) {
 // 假投递
 await b.ev("__tour.companion._cloud={database:{from:()=>({insert:async()=>({error:null}),select(){return this},eq(){return this},order(){return this},limit:async()=>({data:[]})})}}; true");
 await b.ev("document.querySelector('.wr-invite button').click(); true"); await sleep(600);
-await b.ev("{const t=document.querySelector('.wr-form textarea'); t.value='（测试）想在庄园的河边放一只纸船。'; document.querySelector('.wr-form form').requestSubmit();} true"); await sleep(1500);
-ok('愿望寄出后上船', await b.ev("__tour.companion.river.boats.some(x=>x.letter && /测试/.test(x.letter.content))"));
+await b.ev("{const t=document.querySelector('.wr-form textarea'); t.value='(test) I wish to float a paper boat on the manor river.'; document.querySelector('.wr-form form').requestSubmit();} true"); await sleep(1500);
+ok('愿望寄出后上船', await b.ev("__tour.companion.river.boats.some(x=>x.letter && /\(test\)/.test(x.letter.content))"));
 ok('寄出成功提示', await b.ev("!document.querySelector('.wr-done').hidden"));
 // 关闭
 await b.ev("document.querySelector('.cp-close').click(); true"); await sleep(500);

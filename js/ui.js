@@ -8,38 +8,38 @@ const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 const ZONE = {
-  ext: { name: '前院', en: 'Forecourt', hint: '沿着灯光走上正门台阶，进入庄园大厅' },
-  f1: { name: '一楼 · 大厅', en: 'Great Hall', hint: '对准画作或藏品查看介绍 · 右侧拱门通往螺旋楼梯' },
-  stair: { name: '螺旋楼梯厅', en: 'Stair Hall', hint: '沿螺旋楼梯上行：二楼画廊、三楼书房 · 北侧石阶下到地下室工坊' },
-  f2: { name: '二楼 · 长廊画廊', en: 'Long Gallery', hint: 'Helbron Cedner 的器物与手稿 · 玻璃柜里是立体件' },
-  f3: { name: '三楼 · 书房与制表室', en: 'Library & Workshop', hint: '大办公桌与古董展柜 · 玻璃隔断里是制表室' },
-  shaft: { name: '地下室楼梯', en: 'To the Workshop', hint: '沿石阶向西下行，穿过拱门就是工坊' },
-  b1: { name: '地下室 · 工坊', en: 'Workshop', hint: '拱顶下的工坊：车床、钻床、铁砧，北墙是扳手与工具陈列' },
+  ext: { name: 'Forecourt', en: 'Outside', hint: 'Follow the lamps up the front steps and into the Great Hall' },
+  f1: { name: 'Great Hall', en: 'Ground Floor', hint: 'Aim at a painting or object to read about it · the arch on the right leads to the spiral stair' },
+  stair: { name: 'Stair Hall', en: 'Spiral Stair', hint: 'Climb the spiral stair to the Long Gallery and the Library · the stone steps to the north go down to the Workshop' },
+  f2: { name: 'Long Gallery', en: 'First Floor', hint: 'Objects and drawings by Helbron Cedner · the glass cases hold 3D pieces' },
+  f3: { name: 'Library & Watchmaker’s Room', en: 'Second Floor', hint: 'The great desk and the antique cabinets · the watchmaker’s room lies behind the glass partition' },
+  shaft: { name: 'Basement Stairs', en: 'To the Workshop', hint: 'Go down the stone steps to the west; the Workshop is through the arch' },
+  b1: { name: 'Basement Workshop', en: 'Below Stairs', hint: 'A vaulted workshop: lathes, a drill press and an anvil · spanners and tools line the north wall' },
 };
-const FLOOR_OF = { ext: '前院', f1: '一楼', stair: '楼梯厅', f2: '二楼', f3: '三楼', b1: '地下室', shaft: '楼梯厅' };
+const FLOOR_OF = { ext: 'Forecourt', f1: 'Ground floor', stair: 'Stair hall', f2: 'First floor', f3: 'Second floor', b1: 'Basement', shaft: 'Stair hall' };
 
 // 介绍面板与藏馆手册共用的“资料”行
 export function metaRows(t) {
   const d = t.data || {}, rows = [];
   if (t.type === 'work') {
-    rows.push(['作者', d.by || FOUNDER]); rows.push(['门类', d.kind]);
-    if (d.year) rows.push(['年代', d.year]); if (d.medium) rows.push(['材料', d.medium]);
-    rows.push(['图片', '创始人作品照片']);
+    rows.push(['Maker', d.by || FOUNDER]); rows.push(['Type', d.kind]);
+    if (d.year) rows.push(['Date', d.year]); if (d.medium) rows.push(['Medium', d.medium]);
+    rows.push(['Image', 'Photograph of the founder’s work']);
   } else if (t.type === 'art') {
-    rows.push(['作者', d.by]); rows.push(['年代', d.year]); rows.push(['收藏', d.at]); rows.push(['说明', '公共领域作品的复制品，作为参照陈列，不是本馆藏品']);
+    rows.push(['Artist', d.by]); rows.push(['Date', d.year]); rows.push(['Collection', d.at]); rows.push(['Note', 'A reproduction of a public-domain work, hung for reference; not part of this collection']);
   } else if (t.type === 'object') {
-    rows.push(['类别', d.kind]); rows.push(['来源', '庄园陈设 · 3D 模型（不是实物藏品，没有考证年代与来历）']);
-  } else rows.push(['门类', d.kind]);
+    rows.push(['Type', d.kind]); rows.push(['Source', 'Manor furnishing · 3D model (not a physical piece; no date or provenance claimed)']);
+  } else rows.push(['Type', d.kind]);
   return rows.filter((r) => r[1]);
 }
-export const FLOOR_NAME = { ext: '前院', f1: '一楼 · 大厅', stair: '螺旋楼梯厅', f2: '二楼 · 长廊画廊', f3: '三楼 · 书房与制表室', b1: '地下室 · 工坊', shaft: '地下室楼梯' };
+export const FLOOR_NAME = { ext: 'Forecourt', f1: 'Great Hall · ground floor', stair: 'Stair Hall', f2: 'Long Gallery · first floor', f3: 'Library & Watchmaker’s Room · second floor', b1: 'Basement Workshop', shaft: 'Basement Stairs' };
 
 export class UI {
   constructor({ isTouch }) {
     this.isTouch = isTouch; this.panelOpen = false; this.seen = new Set();
     try { for (const k of JSON.parse(localStorage.getItem('phm.seen') || '[]')) this.seen.add(k); } catch { /* */ }
     document.body.classList.toggle('touch', isTouch);
-    if (isTouch) document.querySelector('#panel .tip').textContent = '点 × 或空白处返回参观';
+    if (isTouch) document.querySelector('#panel .tip').textContent = 'Tap × or outside to return to the visit';
     // 封面 → 参观指南（操作说明）→ 开始参观
     this.motes = coverMotes($('#motes'));
     $('#enter').addEventListener('click', () => { if (!this._ready) return; $('#loader').classList.add('gone'); setTimeout(() => this.motes.stop(), 1500); $('#intro').classList.add('open'); this.onCover && this.onCover(); });
@@ -79,12 +79,12 @@ export class UI {
   }
   setDragMode(on) {
     this.dragMode = on; document.body.classList.toggle('locked', true);
-    $('#zone-hint').dataset.extra = on ? '（按住鼠标拖动转视角）' : '';
+    $('#zone-hint').dataset.extra = on ? ' (hold the mouse and drag to look around)' : '';
     this.setZone(this.zone || 'ext');
   }
   setZone(z) { const Z = ZONE[z]; $('#zone-name').textContent = Z.name; $('#zone-en').textContent = Z.en; $('#zone-hint').textContent = Z.hint + ($('#zone-hint').dataset.extra || ''); this.zone = z; }
-  setTime(t) { this.time = t; $('#btn-time').textContent = t === 'dusk' ? '黄昏' : '夜晚'; for (const b of document.querySelectorAll('[data-t]')) b.classList.toggle('on', b.dataset.t === t); }
-  setMuted(m) { $('#btn-snd').textContent = m ? '静音' : '声音'; $('#btn-snd').classList.toggle('off', m); }
+  setTime(t) { this.time = t; $('#btn-time').textContent = t === 'dusk' ? 'Dusk' : 'Night'; for (const b of document.querySelectorAll('[data-t]')) b.classList.toggle('on', b.dataset.t === t); }
+  setMuted(m) { $('#btn-snd').textContent = m ? 'Muted' : 'Sound'; $('#btn-snd').classList.toggle('off', m); }
   setMusic(on) { const c = $('#music-on'); if (c) c.checked = on; }
   // 曲目提示：左下角淡入淡出几秒
   nowPlaying(t) {
@@ -103,7 +103,7 @@ export class UI {
     if (t === this.target) return; this.target = t;
     const h = $('#hint');
     if (!t) { h.classList.remove('on'); $('#cross').classList.remove('on'); $('#touch-look').classList.remove('on'); return; }
-    h.innerHTML = `<b>${esc(t.data.title)}</b><span>${touch ? '点按查看' : '点击 / E 查看'}</span>`;
+    h.innerHTML = `<b>${esc(t.data.title)}</b><span>${touch ? 'Tap to inspect' : 'Click / E to inspect'}</span>`;
     h.classList.add('on'); $('#cross').classList.add('on'); if (touch) $('#touch-look').classList.add('on');
   }
   // ── 介绍面板
@@ -122,12 +122,12 @@ export class UI {
       const c = document.createElement('canvas'); c.className = 'viewer'; media.prepend(c);
       if (t.type === 'work') { media.classList.add('dual'); }
       this.startViewer(c, this.models.scenes[model3d]);
-      if (t.model3d) rows.push(['立体件', 'Lux3D 按照片生成，细节以照片为准']);
+      if (t.model3d) rows.push(['3D piece', 'Generated by Lux3D from photographs; the photographs are authoritative']);
     } else media.classList.remove('dual');
     media.classList.toggle('empty', !media.children.length);
     $('#panel-kind').textContent = FLOOR_OF[t.zone] + ' · ' + (d.kind || '');
     $('#panel-title').textContent = d.title + (d.zh ? ` · ${d.zh}` : '');
-    $('#panel-en').textContent = d.en || (t.type === 'art' ? '' : '');
+    $('#panel-en').textContent = d.en && d.en.toLowerCase() !== String(d.title || '').toLowerCase() ? d.en : '';
     $('#panel-text').textContent = d.text;
     $('#panel-meta').innerHTML = rows.filter((r) => r[1]).map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
     // 介绍面板底部的按钮：不在藏馆手册里的（陈设、工坊、说明牌等）不显示“藏馆手册 / 写纪念卡”
@@ -187,7 +187,7 @@ export class UI {
       const list = this.unique.filter((i) => i.zone === z); if (!list.length) continue;
       html += `<h3>${esc(ZONE[z].name)}</h3><ul>` + list.map((it) => {
         const thumb = it.type === 'work' || it.type === 'art' ? `<img loading="lazy" src="assets/works/${it.key}.webp" alt="">` : `<i class="ico"></i>`;
-        return `<li data-key="${esc(it.key)}" data-z="${z}">${thumb}<div><b>${esc(it.data.title)}</b><span>${esc(it.data.kind || '')}${it.data.by && it.type === 'art' ? ' · ' + esc(it.data.by) : ''}</span></div><button class="go">前往</button><button class="look">介绍</button></li>`;
+        return `<li data-key="${esc(it.key)}" data-z="${z}">${thumb}<div><b>${esc(it.data.title)}</b><span>${esc(it.data.kind || '')}${it.data.by && it.type === 'art' ? ' · ' + esc(it.data.by) : ''}</span></div><button class="go">Go</button><button class="look">About</button></li>`;
       }).join('') + '</ul>';
     }
     $('#cat-body').innerHTML = html;
