@@ -7,7 +7,7 @@ pragma solidity ^0.8.24;
 ///         the contract pays every payee in the same transaction.
 ///         If a payee cannot receive (e.g. a contract that rejects MEC), its share is kept
 ///         for it and can be pulled later with `withdraw` — one bad payee never blocks a payment.
-/// @dev On ME Network the EVM denom is umec: msg.value is counted in umec (1 MEC = 1e8 umec).
+/// @dev On ME Network's EVM layer MEC has 18 decimals like ETH: msg.value of 1e18 = 1 MEC.
 contract PatronageSplitter {
     uint256 public constant MAX_PAYEES = 5;
     uint16 public constant TOTAL_BPS = 10000;

@@ -10,8 +10,8 @@
 | EVM Chain ID | **400**（`0x190`） |
 | Hub REST | `http://118.175.0.249:1317` |
 | Cosmos 链 ID | `mechain_400-1` |
-| 原生币 | MEC，最小单位 umec。**1 MEC = 10⁸ umec**（8 位小数，不是以太坊的 18 位）。EVM 里的 `msg.value` 和余额都按 umec 计 |
-| Gas 价格 | 基础费 7 umec/gas。部署我们三个合约约 290 万 gas，约 0.2 MEC |
+| 原生币 | MEC。**两层小数位不同**：Hub（Cosmos）上按 umec 计，8 位小数（1 MEC = 10⁸ umec）；EVM 上和以太坊一样是 18 位（1 MEC = 10¹⁸）。12-03 实测：同样 2 MEC，Hub 显示 200000000 umec，`eth_getBalance` 显示 2×10¹⁸。合约、钱包、网页里一律按 18 位算 |
+| Gas 价格 | 基础费 7 wei/gas，几乎免费：部署三个合约 + 15 次分账设置 + 4 笔示例交易，总共花了约 0.0000002 MEC |
 | EVM 版本 | 链上已开到 Cancun；官方 SDK 示例用 Paris 字节码，我们也编译成 Paris，最稳 |
 | 地址 | 同一把私钥有两种写法：`0x…`（EVM）和 `me1…`（bech32，前缀 me）。`chain/scripts/me.js` 能互转，已用官方 SDK 的测试数据核对过 |
 | 水龙头 | https://www.mec.me/en-US/faucet |
@@ -50,9 +50,26 @@ serve.mjs                           新增 /api/me-rpc（EVM RPC 中转，白名
 
 已验证：三个合约在 ME 测试网模拟部署通过（ManorKeepsake 约 131 万 gas，PatronageSplitter 约 113 万，ProvenanceRegistry 约 45 万）。
 
-## 4. 接下来
+## 4. 已部署（2026-12-03，ME 测试网，Chain ID 400）
 
-1. **领测试币，部署**（需要你操作一步）：
+| 合约 | 地址 | 部署交易 |
+|---|---|---|
+| ManorKeepsake | `0x974fBF31a2F6c303c33C52Cd4e484Bae1F6e0007` | `0xbd57e14a426cd1f681b512ea8d8aad9851c7bde279a464255459d23bd3b3ed8f` |
+| PatronageSplitter | `0xbe773f20BBAe226302c4342955309286A6308A2f` | `0x3876d767f21e2662e31c9ea956c8ae0f351dda68613234ca90100073f814e3b6` |
+| ProvenanceRegistry | `0x4182fEDCa1a56d445a48D9cF42CA2F4Dd3d76C8A` | `0xa5aee06336df0a3d24dfe3dc3ba8c6e9c4699e1ff142cfbbd9bf3193d470d39e` |
+
+- 部署钱包：`0x9D4b50f6B25fF4930a61777c0638CC4bc313D5A5`（`me1n494pa4jtl6fxznpwa7qvwxvf0p384d9dqsjr3`），私钥在 `chain/.env`
+- 分账：创始人 15 件作品和手稿（`chain/splits.json`）都已设好 80/15/5，三方暂时都是部署钱包，以后用 `setSplit` 改成真实地址
+- 示例交易（`chain/deployments/metestnet-samples.json`，`npx hardhat run scripts/smoke.js --network metestnet` 可再跑一遍）：
+  - 纪念卡铸造 #1：`0x20bbd282d28727423e4443a326ba3bf4e52c1d019447923da623884d1a564fc6`
+  - 分账 0.01 MEC → 0.008 + 0.0015 + 0.0005：`0x709bb80385946cb0e44325e9cd25969d3aa6b698066892f3bd11a097c94f418f`
+  - 愿望存证：`0xf76ff75435baf97b2d098ae4d61a2329bd49a077695937a87be927bb3217823f`
+  - AI 回答存证（记模型 Qwen/Qwen3-32B）：`0x70904bf21631912d14635723261d8f96404042615c2cd5cecb304d20569d262a`
+- 浏览器：`https://www.explorer-testnet.me/tx/<交易哈希>`（页面能打开，但还没人工确认能显示 EVM 交易）
+
+## 5. 接下来
+
+1. ~~领测试币，部署~~（12-03 已完成，见第 4 节）。以后重新部署的步骤：
    ```bash
    cd chain
    node scripts/new-deployer.js        # 生成部署钱包，打印 me1 地址
@@ -60,11 +77,11 @@ serve.mjs                           新增 /api/me-rpc（EVM RPC 中转，白名
    npx hardhat run scripts/check-network.js --network metestnet   # 看余额到账没有
    npx hardhat run scripts/deploy.js --network metestnet          # 部署
    ```
-2. **确定分账比例和收款地址**：艺术家、庄园、策展人各用哪个地址，比例多少（默认建议 80/15/5）。
+2. **分账收款地址**：现在三方都是部署钱包；有了真实地址后改 `splits.json` 再对每件作品调 `setSplit`。
 3. **接前端**：随身册里加"连接钱包 / ME ID"，纪念卡加"上链"按钮，二楼作品加"支持艺术家"，愿望和 AI 回答加存证；`app.py`（魔搭）也要加同样的 `/api/me-rpc`、`/api/me-id` 中转。
 4. **提交材料里的"运行记录"**：部署完把合约地址、部署交易、示例铸造/分账/存证交易填进英文说明第 9 节。
 
-## 5. 没确认的事
+## 6. 没确认的事
 
 - 主网 EVM 的 RPC 和 Chain ID 官方没公开（SDK 里主网没配 EVM），比赛用测试网应该可以，最好在群里确认一句。
 - 水龙头要不要先登录 ME ID、每次给多少，没试过。

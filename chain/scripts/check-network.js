@@ -10,7 +10,7 @@ async function main() {
   const p = ethers.provider;
   const chainId = (await p.getNetwork()).chainId;
   const block = await p.getBlock('latest');
-  console.log(`network      ${network.name}  chainId=${chainId}  block=${block.number}  baseFee=${block.baseFeePerGas} umec/gas`);
+  console.log(`network      ${network.name}  chainId=${chainId}  block=${block.number}  baseFee=${block.baseFeePerGas} wei/gas`);
   if (chainId !== 400n) throw new Error('not ME testnet (expected chain id 400)');
 
   const [signer] = await ethers.getSigners();

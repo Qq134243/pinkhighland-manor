@@ -1,0 +1,44 @@
+{
+  "network": "metestnet",
+  "at": "2026-12-02T18:16:19.984Z",
+  "keepsakeMint": {
+    "tx": "0x20bbd282d28727423e4443a326ba3bf4e52c1d019447923da623884d1a564fc6",
+    "tokenId": "1",
+    "owner": "0x9D4b50f6B25fF4930a61777c0638CC4bc313D5A5",
+    "artworkKey": "work-gem-necklace",
+    "locked": true
+  },
+  "patronage": {
+    "tx": "0x709bb80385946cb0e44325e9cd25969d3aa6b698066892f3bd11a097c94f418f",
+    "amount": "0.01 MEC",
+    "paid": [
+      {
+        "payee": "0x9D4b50f6B25fF4930a61777c0638CC4bc313D5A5",
+        "amount": "0.008 MEC"
+      },
+      {
+        "payee": "0x9D4b50f6B25fF4930a61777c0638CC4bc313D5A5",
+        "amount": "0.0015 MEC"
+      },
+      {
+        "payee": "0x9D4b50f6B25fF4930a61777c0638CC4bc313D5A5",
+        "amount": "0.0005 MEC"
+      }
+    ],
+    "totalReceived": "0.01 MEC",
+    "supportCount": "1"
+  },
+  "wishAnchor": {
+    "tx": "0xf76ff75435baf97b2d098ae4d61a2329bd49a077695937a87be927bb3217823f",
+    "contentHash": "0xda06321d2cfb39e08ae7240bc1ac2e5c0ffa0c1e65cfbd1e192c54ff26b93e71",
+    "text": "I wish to walk through the manor with my grandmother one day. (2026-12-02T18:16:19.984Z)"
+  },
+  "aiAnchor": {
+    "tx": "0x70904bf21631912d14635723261d8f96404042615c2cd5cecb304d20569d262a",
+    "contentHash": "0xe39fcdd4dc93c39f322c1976c46bd72f2d388a82d845ad84de1149af7565b617",
+    "text": "The longcase clock in the Great Hall follows a London design of about 1770. (2026-12-02T18:16:19.984Z)",
+    "verified": true,
+    "model": "Qwen/Qwen3-32B"
+  },
+  "balanceAfter": "1.99999978 MEC"
+}

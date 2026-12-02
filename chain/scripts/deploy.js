@@ -11,7 +11,7 @@ async function main() {
   if (!deployer) throw new Error('ME_DEPLOYER_KEY is not set (run: node scripts/new-deployer.js)');
   const bal = await ethers.provider.getBalance(deployer.address);
   console.log(`deployer ${deployer.address} (${toMeAddress(deployer.address)}), balance ${formatMec(bal)}`);
-  if (bal < 30_000_000n) throw new Error('need at least 0.3 MEC for gas; get test MEC from the faucet first');
+  if (bal < ethers.parseEther('0.3')) throw new Error('need at least 0.3 MEC for gas; get test MEC from the faucet first');
 
   const baseURI = process.env.KEEPSAKE_BASE_URI || 'https://pinkhighland.online/keepsake/';
   const out = { network: network.name, chainId: 400, deployer: deployer.address, deployedAt: new Date().toISOString(), contracts: {} };
@@ -23,6 +23,17 @@ async function main() {
     console.log(`${name.padEnd(19)} ${address}  tx ${receipt.hash}`);
   }
 
+  // Revenue splits for the artist's works (chain/splits.json)
+  const cfg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'splits.json'), 'utf8'));
+  const splitter = await ethers.getContractAt('PatronageSplitter', out.contracts.PatronageSplitter.address);
+  const payees = cfg.default.payees.map((a) => (a === 'DEPLOYER' ? deployer.address : a));
+  out.splits = { payees, roles: cfg.default.roles, bps: cfg.default.bps, artworks: {} };
+  for (const key of cfg.artworks) {
+    const r = await (await splitter.setSplit(key, payees, cfg.default.bps)).wait();
+    out.splits.artworks[key] = r.hash;
+    console.log(`setSplit ${key.padEnd(26)} tx ${r.hash}`);
+  }
+
   const dir = path.join(__dirname, '..', 'deployments');
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, `${network.name}.json`), JSON.stringify(out, null, 2) + '\n');
@@ -31,7 +42,7 @@ async function main() {
   // same-origin proxy (/api/me-rpc) of serve.mjs / app.py instead of calling it directly.
   const site = {
     chainId: 400, chainIdHex: '0x190', chainName: 'ME Network Testnet',
-    nativeCurrency: { name: 'MEC', symbol: 'MEC', decimals: ME_TESTNET.decimals },
+    nativeCurrency: { name: 'MEC', symbol: 'MEC', decimals: ME_TESTNET.evmDecimals },
     rpcProxy: 'api/me-rpc', explorer: ME_TESTNET.explorer,
     contracts: Object.fromEntries(Object.entries(out.contracts).map(([k, v]) => [k, v.address])),
   };

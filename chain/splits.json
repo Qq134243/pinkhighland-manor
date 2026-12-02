@@ -1,0 +1,13 @@
+{
+  "_说明": "每件作品的分账：收款人和万分比（合计 10000）。\"DEPLOYER\" 会替换成部署钱包地址。2026-12-03 用户决定三方都先用部署钱包，比例 80/15/5，以后用 setSplit 改成真实地址。",
+  "default": {
+    "payees": ["DEPLOYER", "DEPLOYER", "DEPLOYER"],
+    "roles": ["artist", "manor", "curator"],
+    "bps": [8000, 1500, 500]
+  },
+  "artworks": [
+    "work-gem-necklace", "work-amethyst-opener", "work-dagger-pendant-gold", "work-earstud-opener", "work-mop-pendant",
+    "work-opener-65", "work-dagger-necklace", "work-braided-opener", "work-jewelled-opener",
+    "obj-moonblade", "obj-stell", "obj-amethyst", "obj-padauk", "obj-pendant", "obj-dream"
+  ]
+}

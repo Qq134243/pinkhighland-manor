@@ -1,0 +1,60 @@
+{
+  "network": "metestnet",
+  "chainId": 400,
+  "deployer": "0x9D4b50f6B25fF4930a61777c0638CC4bc313D5A5",
+  "deployedAt": "2026-12-02T18:14:37.710Z",
+  "contracts": {
+    "ManorKeepsake": {
+      "address": "0x974fBF31a2F6c303c33C52Cd4e484Bae1F6e0007",
+      "meAddress": "me1ja8m7vdz7mps8seu2tx5ujzt4c0kuqq879xsvq",
+      "tx": "0xbd57e14a426cd1f681b512ea8d8aad9851c7bde279a464255459d23bd3b3ed8f",
+      "block": 5636776
+    },
+    "PatronageSplitter": {
+      "address": "0xbe773f20BBAe226302c4342955309286A6308A2f",
+      "meAddress": "me1hemn7g9m4c3xxqkyxs542vyjs6nrpz302fkjzs",
+      "tx": "0x3876d767f21e2662e31c9ea956c8ae0f351dda68613234ca90100073f814e3b6",
+      "block": 5636777
+    },
+    "ProvenanceRegistry": {
+      "address": "0x4182fEDCa1a56d445a48D9cF42CA2F4Dd3d76C8A",
+      "meAddress": "me1gxp0ah9p54k5gkjgm8859j30fhfawmy2chghwj",
+      "tx": "0xa5aee06336df0a3d24dfe3dc3ba8c6e9c4699e1ff142cfbbd9bf3193d470d39e",
+      "block": 5636778
+    }
+  },
+  "splits": {
+    "payees": [
+      "0x9D4b50f6B25fF4930a61777c0638CC4bc313D5A5",
+      "0x9D4b50f6B25fF4930a61777c0638CC4bc313D5A5",
+      "0x9D4b50f6B25fF4930a61777c0638CC4bc313D5A5"
+    ],
+    "roles": [
+      "artist",
+      "manor",
+      "curator"
+    ],
+    "bps": [
+      8000,
+      1500,
+      500
+    ],
+    "artworks": {
+      "work-gem-necklace": "0xa1fc0750476ee03b4e3d6dfeae518f21a940fa1fb03bd9abe52d5f3e279b68aa",
+      "work-amethyst-opener": "0xbe24f3c62e5fc5afdb1b543e87c5b249aef68422eaa226c14e4b30403949ff59",
+      "work-dagger-pendant-gold": "0x15c1fbe4412d9cafd06a93c8b8108cfa407368579dddb8cf9e62b6c78cbe3aa6",
+      "work-earstud-opener": "0x3ed89e3529cfdd029387bcafcf8c7d91599d142ac4ee4c557c0ff27770cddd00",
+      "work-mop-pendant": "0x1023d3bb34aa4d591580dee95be1f97b171b6f3401de6485ec077474c970d874",
+      "work-opener-65": "0xb6fc82877e1b64997a9bfd71bacbbfa28d3b88becb3e2ab9db8a5d1c68e82411",
+      "work-dagger-necklace": "0x6b20dc28dc7beed9add0777467d81bbee2ffbca0560383e2de7ab8119de87477",
+      "work-braided-opener": "0x0b1fe702be10b93ecc4ce2eaf7a75e20a8a9b95f16cd7e42cd2386f77fd72c16",
+      "work-jewelled-opener": "0x0d1698f2e74f10d92bc71e9cd697d76f680b30e9c2aa40e5b19a063b0fcc98d9",
+      "obj-moonblade": "0xe9a6f2bf992621f40d3ea9add6210dd8da73d84c5a0960a0b5f16411ce8dcf58",
+      "obj-stell": "0xa6d5ed775e088c2860802440f1ccfdacfd13fc3726f005cd646120018c384788",
+      "obj-amethyst": "0x28bb3ac7d541f1f986033a0e86f8fa3f8333d09f5e9e962ab89cc5455d2aaaaa",
+      "obj-padauk": "0xaea88ede49db9125ddf455922491afae4658f8eec5ca7b91dd4efabd4fc8a195",
+      "obj-pendant": "0xd605b854d40c9f3adb51e80ad33f3ae9b959173fed93d95cf985ebbc740cb64d",
+      "obj-dream": "0xdaa0ba6c4eceb2d523950196d8c2e37fec550230ec426b24fc4b301b96d7d6f3"
+    }
+  }
+}

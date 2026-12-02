@@ -8,7 +8,11 @@ const ME_TESTNET = {
   hubRest: process.env.ME_HUB_REST || 'http://118.175.0.249:1317',
   cosmosChainId: 'mechain_400-1',
   denom: 'umec',
-  decimals: 8, // 1 MEC = 1e8 umec; on ME's EVM, msg.value is counted in umec
+  // Hub (Cosmos) balances: umec, 8 decimals (1 MEC = 1e8 umec).
+  // EVM layer (balances, msg.value, gas): 18 decimals like ETH (1 MEC = 1e18), measured 2026-12-03:
+  // the same 2 MEC showed as 200000000 umec on the Hub and 2e18 via eth_getBalance.
+  hubDecimals: 8,
+  evmDecimals: 18,
   faucet: 'https://www.mec.me/en-US/faucet',
   explorer: 'https://www.explorer-testnet.me',
 };
@@ -65,9 +69,10 @@ async function meIdOfSubAccount(addr) {
   return { hasMeId: true, address: me, raw: body };
 }
 
-const formatMec = (umec) => {
-  const v = BigInt(umec); const base = 10n ** 8n;
-  const frac = (v % base).toString().padStart(8, '0').replace(/0+$/, '');
+/** Format an EVM-layer amount (18 decimals) as MEC. */
+const formatMec = (wei) => {
+  const v = BigInt(wei); const base = 10n ** 18n;
+  const frac = (v % base).toString().padStart(18, '0').replace(/0+$/, '');
   return `${v / base}${frac ? '.' + frac : ''} MEC`;
 };
 

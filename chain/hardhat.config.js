@@ -1,5 +1,6 @@
 // ME Network testnet (EVM). Values from the official ME JS SDK (src/config/define.ts) and checked live:
-//   eth_chainId = 0x190 (400), Cosmos chain id mechain_400-1, EVM denom = umec (1 MEC = 1e8 umec).
+//   eth_chainId = 0x190 (400), Cosmos chain id mechain_400-1. MEC has 18 decimals on the EVM layer
+//   (8 decimals / umec on the Hub).
 // The deployer key is read from the ME_DEPLOYER_KEY environment variable; never commit it.
 // Load chain/.env (ME_DEPLOYER_KEY=...) without extra dependencies.
 const fs = require('fs');
