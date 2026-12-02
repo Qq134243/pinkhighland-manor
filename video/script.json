@@ -1,0 +1,29 @@
+{
+  "_note": "Narration for the HARBOR demo video. Each segment = one scene. 'context' steers the MiMo voice-clone delivery; 'text' is spoken and becomes the subtitles.",
+  "ref": "out/voice-A.wav",
+  "base_context": "Warm, measured British documentary narration in a refined London accent, like a museum curator showing a guest around at night. Vary the pace and pitch: linger on beautiful details, lift gently on discoveries, drop to an intimate hush for private moments, and allow a hint of dry wit.",
+  "segments": [
+    { "id": "01-cover", "context": "Welcoming and unhurried, a host greeting a guest at the door.",
+      "text": "Good evening, and welcome to PinkHighland Manor. It is a Georgian country house you can walk through in your browser, on a laptop or on your phone. And tonight, every step you take here can leave something real behind." },
+    { "id": "02-forecourt", "context": "Admiring, painting a picture, with a touch of pride.",
+      "text": "We begin in the forecourt, at dusk. A Palladian front, a fountain, lamps along the drive. Twenty-nine of these pieces were generated with Lux3D. The rest of the house, from the stone to the silk on the walls, is built in code." },
+    { "id": "03-hall", "context": "Quietly delighted, as if stepping inside a grand room.",
+      "text": "Inside, the Great Hall. Green silk damask, gilt sconces, a marble fireplace. Every painting and every object can be opened, read about, and turned in your hand." },
+    { "id": "04-gallery", "context": "Reverent and admiring, slowing down for the artist's work.",
+      "text": "Up the spiral stair lies the Long Gallery, and the work of our founder, Helbron Cedner. Letter openers, pendants, a necklace of three hundred and thirty-three stones... each one shown beside the drawing it began as." },
+    { "id": "05-library", "context": "Softer and contemplative, a quiet room at night.",
+      "text": "Higher still, the library and the watchmaker's room. An armillary sphere, a pocket watch, a sword in its scabbard. Quiet rooms, made for lingering." },
+    { "id": "06-wallet", "context": "A small pause for effect, then confident and clear, introducing the key idea.",
+      "text": "Now, press H. This is the Visitor Companion, and this is where ME Network comes in. Connect a wallet, and the manor reads your ME ID straight from the ME Hub. Our visitor's wallet is bound to a testnet ME ID... and there it is." },
+    { "id": "07-support", "context": "Brisk and assured, with crisp emphasis on the numbers and a wry, satisfied finish.",
+      "text": "Suppose the gem necklace has caught your eye. Choose an amount, leave a line for the artist, and support the work. One transaction, and the contract splits it on the spot: eighty per cent to the artist, fifteen to the manor, five to the curator. No invoices. No waiting. No trust required." },
+    { "id": "08-keepsake", "context": "Warm and personal, then lightly precise on the technical part, ending gently.",
+      "text": "Then, a keepsake. Write a few words about what you saw. The card is made for you, with your ME ID printed in the corner. Mint it, and ME Network keeps a soulbound proof of your visit. Only the fingerprints of the card and your note go on chain. Your words stay yours." },
+    { "id": "09-wishes", "context": "Hushed and tender, almost a whisper in places, like telling a secret by the water.",
+      "text": "By the river, you may write a wish, and let it float away as a paper boat... then anchor it. The wish itself stays private. The chain simply proves that it existed, at this very moment." },
+    { "id": "10-butler", "context": "Amused and dry, a knowing smile, then sincere on the last line.",
+      "text": "And the butler? He answers only from the curator's notes. When he is online, each answer can be anchored on chain, with the name of the model that wrote it. Accountable AI, in a rather old-fashioned house." },
+    { "id": "11-closing", "context": "Slow, warm and conclusive; a gracious farewell at the door.",
+      "text": "Three contracts on the ME Network testnet. A live demo you can open tonight. And a house that remembers who came to visit. PinkHighland Manor. Do come again." }
+  ]
+}

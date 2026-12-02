@@ -40,8 +40,11 @@ export async function launch({ port = 9444, width = 1280, height = 720, gpu = tr
   let id = 0;
   const pending = new Map();
   const logs = [], errors = [];
+  const listeners = new Map(); // 事件订阅（如 Page.screencastFrame），录屏用
+  const on = (method, fn) => { if (!listeners.has(method)) listeners.set(method, new Set()); listeners.get(method).add(fn); return () => listeners.get(method).delete(fn); };
   ws.onmessage = (ev) => {
     const m = JSON.parse(ev.data);
+    if (m.method && listeners.has(m.method)) for (const fn of listeners.get(m.method)) { try { fn(m.params); } catch (e) { /* 订阅者自己的错 */ } }
     if (m.id && pending.has(m.id)) {
       const { res, rej } = pending.get(m.id);
       pending.delete(m.id);
@@ -100,5 +103,5 @@ export async function launch({ port = 9444, width = 1280, height = 720, gpu = tr
     if (mobile) await send('Emulation.setTouchEmulationEnabled', { enabled: true });
   }
   async function close() { try { ws.close(); } catch (e) { /* 已关 */ } proc.kill(); }
-  return { send, ev, goto, waitFor, shot, key, resize, close, logs, errors, sleep };
+  return { send, ev, goto, waitFor, shot, key, resize, close, logs, errors, sleep, on };
 }

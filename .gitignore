@@ -24,3 +24,6 @@ chain/cache/
 # Python 缓存
 __pycache__/
 *.pyc
+
+# 视频生成的中间文件和成片（体积大）；video/.env 是 MiMo 密钥
+video/out/
