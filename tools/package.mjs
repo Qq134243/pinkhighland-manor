@@ -19,7 +19,7 @@ for (const target of ['web', 'modelscope', 'hf']) {
   for (const f of WEB) cpSync(join(ROOT, f), join(dir, f), { recursive: true });
   if (target === 'modelscope') for (const f of ['app.py', 'requirements.txt', 'butler.json']) cpSync(join(ROOT, f), join(dir, f));
   if (target === 'hf') cpSync(join(ROOT, 'docs', 'hf-space-README.md'), join(dir, 'README.md'));
-  else cpSync(join(ROOT, 'README.md'), join(dir, 'README.md'));
+  else cpSync(join(ROOT, 'docs', 'README-tour.md'), join(dir, 'README.md')); // 不带链上内容的说明
   if (target !== 'hf') {
     for (const f of CHAIN_FILES) rmSync(join(dir, f), { recursive: true, force: true });
     const html = readFileSync(join(dir, 'index.html'), 'utf8').split('\n').filter((l) => !/chain-config\.js|js\/chain\.js|ME Network 链上功能的公开配置/.test(l)).join('\n');

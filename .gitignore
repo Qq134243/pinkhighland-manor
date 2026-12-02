@@ -20,3 +20,7 @@ credentials*.json
 chain/node_modules/
 chain/artifacts/
 chain/cache/
+
+# Python 缓存
+__pycache__/
+*.pyc
