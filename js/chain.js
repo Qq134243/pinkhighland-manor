@@ -116,6 +116,14 @@ export class ManorChain {
     }
     return acc;
   }
+  // 让钱包重新弹出「选择账户」：MetaMask 只把用户授权过的账户告诉网页，换账户要重新授权
+  async switchAccount() {
+    const w = this.wallet; if (!w) throw new Error('no_wallet');
+    await w.request({ method: 'wallet_requestPermissions', params: [{ eth_accounts: {} }] });
+    const [acc] = await w.request({ method: 'eth_accounts' });
+    await this.ensureChain();
+    this.setAccount(acc);
+  }
   async ensureChain() {
     const w = this.wallet, want = this.cfg.chainIdHex;
     if ((await w.request({ method: 'eth_chainId' })).toLowerCase() === want) return;
@@ -175,6 +183,7 @@ export class ManorChain {
         else if (this.meId === null) { id.textContent = 'ME ID 暂时查不到'; id.classList.add('off'); }
         else if (this.meId.bound) id.textContent = 'ME ID ✓ ' + this.meId.did;
         else { id.textContent = '未绑定 ME ID'; id.classList.add('off'); }
+        btn('切换账户', right, () => this.switchAccount().catch((e) => { status.textContent = friendly(e); }), 'cp-pill');
         const a = el('a', 'cp-pill', '领测试 MEC', right); a.href = this.cfg.faucet; a.target = '_blank'; a.rel = 'noopener';
       }
     };
