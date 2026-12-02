@@ -62,7 +62,9 @@ PinkHighland Manor is a first-person 3D virtual tour of a Georgian-style Europea
 - **Front end**: the existing Three.js manor calls these contracts from the Visitor Companion, so on-chain actions happen *inside* the 3D tour rather than on a separate dApp page.
 - **Proof for judges**: contract addresses, deployment transactions and sample mint / split / anchor transactions are listed in §9.
 
-*Network (mainnet or testnet), payment token and gas setup will be confirmed at the official workshop on Nov 23 and filled in here.*
+- **Network**: ME Network testnet, EVM chain ID 400 (Cosmos chain `mechain_400-1`). Payments use native MEC (EVM denom `umec`, 1 MEC = 10⁸ umec).
+- **ME ID lookup**: the visitor's EVM address is converted to its `me1…` form and looked up in the ME Hub kyc module (`/metaearth/kyc/QuerySubAccountDidResponse`, the same call as the official SDK's `getMeIdBySubAccount`). Verified visitors get keepsakes minted with their ME ID.
+- **Same-origin proxy**: the testnet RPC is HTTP-only, so the site's server relays a whitelist of JSON-RPC methods (`/api/me-rpc`) and ME ID lookups (`/api/me-id`) to keep the HTTPS page working.
 
 ## 6. Why it matters
 

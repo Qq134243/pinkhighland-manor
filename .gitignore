@@ -15,3 +15,8 @@ tools/lux3d/logs/
 .env
 .env.*
 credentials*.json
+
+# 合约工程（chain/）：依赖和编译产物；chain/.env 里是部署私钥，绝不提交
+chain/node_modules/
+chain/artifacts/
+chain/cache/

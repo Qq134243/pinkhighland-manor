@@ -1,0 +1,18 @@
+{
+  "name": "pinkhighland-manor-chain",
+  "private": true,
+  "description": "PinkHighland Manor smart contracts on ME Network (EVM, chain ID 400 testnet)",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "check": "node scripts/check-network.mjs",
+    "deploy:testnet": "hardhat run scripts/deploy.js --network metestnet"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-chai-matchers": "^2.1.2",
+    "@nomicfoundation/hardhat-ethers": "^3.1.4",
+    "chai": "^4.5.0",
+    "ethers": "^6.17.0",
+    "hardhat": "^2.30.0"
+  }
+}
