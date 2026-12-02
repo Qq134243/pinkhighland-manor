@@ -368,7 +368,7 @@ export class Companion {
           body: JSON.stringify({ mode: 'chat', item: this.itemFacts(e), catalogue: this.catalogue(), history, question: q }) });
         clearTimeout(tm);
         const j = await r.json().catch(() => ({}));
-        if (j.ok && j.text) reply = { role: 'assistant', content: j.text };
+        if (j.ok && j.text) reply = { role: 'assistant', content: j.text, model: j.model || '' };
         else if (r.status === 429) this.chatStatus.textContent = '提问太快了，稍等几秒再问。';
       } catch { /* 走离线 */ }
     }
@@ -451,14 +451,15 @@ export class Companion {
   }
   scheduleCard() { clearTimeout(this._cardT); this._cardT = setTimeout(() => this.drawCard(), 140); }
   template() {
-    if (!this._tpl) this._tpl = new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => { this._tpl = null; res(null); }; i.src = 'assets/brand/card-v2.jpg'; });
+    // crossOrigin：图片走 CDN 跳转（如 Hugging Face）时，画布仍可导出 PNG
+    if (!this._tpl) this._tpl = new Promise((res) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = () => { this._tpl = null; res(null); }; i.src = 'assets/brand/card-v2.jpg'; });
     return this._tpl;
   }
   // 藏品影像：照片直接用；3D 藏品在共用画布上拍一张静像
   async shot(e) {
     if (this.shots.has(e.key)) return this.shots.get(e.key);
     let img = null;
-    if (e.img) img = await new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = e.img; });
+    if (e.img) img = await new Promise((res) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = () => res(null); i.src = e.img; });
     else if (e.scene && this.getModels()?.scenes[e.scene]) {
       const r = this.gl(), v = this.startViewer(this.getModels().scenes[e.scene]); this.viewer = null;
       const W = 386, H = 458;

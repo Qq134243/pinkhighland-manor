@@ -211,3 +211,4 @@ html.rot #companion-dock button { padding: 4px 8px; font-size: 11.5px; }
 html.rot .cp-card { grid-template-columns: minmax(220px, 320px) minmax(0, 1fr); }
 html.rot .cp-canvas { width: min(100%, 300px); }
 @media (prefers-reduced-motion: reduce) { .cp-sheet { animation: none; } }
+

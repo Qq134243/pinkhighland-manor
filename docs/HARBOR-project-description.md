@@ -7,7 +7,7 @@
 | Hackathon | MetaEarth Hackathon 2026: HARBOR |
 | Track | Consumer Products & Payments |
 | Team | PinkHighland *(members: TBD)* |
-| Live demo | *(link TBD)* |
+| Live demo | https://huggingface.co/spaces/haocheno/pinkhighland-manor (static build on ME Network testnet; the AI butler is offline there, see §10 for the full local version) |
 | Repository | https://github.com/Qq134243/pinkhighland-manor |
 | Demo video | *(link TBD, 3–5 min, English)* |
 

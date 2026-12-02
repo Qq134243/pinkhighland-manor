@@ -67,7 +67,21 @@ serve.mjs                           新增 /api/me-rpc（EVM RPC 中转，白名
   - AI 回答存证（记模型 Qwen/Qwen3-32B）：`0x70904bf21631912d14635723261d8f96404042615c2cd5cecb304d20569d262a`
 - 浏览器：`https://www.explorer-testnet.me/tx/<交易哈希>`（页面能打开，但还没人工确认能显示 EVM 交易）
 
-## 5. 接下来
+## 5. 网页接入（12-03 完成）
+
+- `js/chain.js`：钱包条（连接钱包、me1 地址、ME ID 状态）、手册里作品的「支持艺术家」、纪念卡「铸造到 ME Network」、真 AI 回答和寄出的愿望旁的「存证」。它自己挂到随身册上，`js/companion.js` 只改了两处通用的地方（记下回答用的模型名；卡片图片按 crossOrigin 加载）。
+- 读链直接走官方测试网的 HTTPS 网关：EVM `https://beta-hub-8545.explorer-testnet.me`，Hub REST `https://beta-hub-1317.explorer-testnet.me`，都允许跨域，和 118.175.0.249 是同一条链。写链一律由访客自己的钱包签名。
+- 网关的两个坑：①没有 User-Agent 的请求会被 403（Node 里的 ethers 默认不带，浏览器没问题）；②网关后面有多个节点，可能落后十几秒，所以交易之后按交易所在区块去读。
+- 打包（`tools/package.mjs`）：`dist/hf` 带链上功能；**静态网页包和魔搭包会删掉 chain.js、chain-config.js、chain.css、vendor/ethers 和对应 script 标签，最后扫描一遍，混进去就报错退出**。
+- 自测 `tools/chain-test.mjs`：注入一个测试钱包（`chain/.env.test`，由 `chain/scripts/fund-tester.js` 生成并打币），在测试网上真实走一遍：支持、铸卡、愿望存证、AI 回答存证，共 12 项检查。本地、静态包和线上 Hugging Face 都跑过，全部通过。
+
+## 6. Hugging Face 演示站
+
+- https://huggingface.co/spaces/haocheno/pinkhighland-manor （公开，静态 Space，账号 haocheno）
+- 上传：`cd tools && node package.mjs`，然后 `hf upload haocheno/pinkhighland-manor dist/hf . --type space`
+- 限制：没有服务器，所以 AI 管家是离线讲解；愿望收件服务（WorkBuddy）不接受 hf.space 的跨域请求，这里愿望只在访客本机漂流，但能存证上链。完整功能看本地运行版（`node serve.mjs`）或演示视频。
+
+## 7. 接下来
 
 1. ~~领测试币，部署~~（12-03 已完成，见第 4 节）。以后重新部署的步骤：
    ```bash
@@ -78,10 +92,10 @@ serve.mjs                           新增 /api/me-rpc（EVM RPC 中转，白名
    npx hardhat run scripts/deploy.js --network metestnet          # 部署
    ```
 2. **分账收款地址**：现在三方都是部署钱包；有了真实地址后改 `splits.json` 再对每件作品调 `setSplit`。
-3. **接前端**：随身册里加"连接钱包 / ME ID"，纪念卡加"上链"按钮，二楼作品加"支持艺术家"，愿望和 AI 回答加存证；`app.py`（魔搭）也要加同样的 `/api/me-rpc`、`/api/me-id` 中转。
+3. ~~接前端~~（已完成，见第 5 节）。魔搭版本按合规考虑不放链上功能，`app.py` 不加中转。
 4. **提交材料里的"运行记录"**：部署完把合约地址、部署交易、示例铸造/分账/存证交易填进英文说明第 9 节。
 
-## 6. 没确认的事
+## 8. 没确认的事
 
 - 主网 EVM 的 RPC 和 Chain ID 官方没公开（SDK 里主网没配 EVM），比赛用测试网应该可以，最好在群里确认一句。
 - 水龙头要不要先登录 ME ID、每次给多少，没试过。
