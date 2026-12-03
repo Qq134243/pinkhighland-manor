@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>PinkHighland Manor · Project Summary · MetaEarth HARBOR</title>
+<style>
+@font-face { font-family: "Cinzel"; src: url(../../assets/fonts/cinzel-latin-400-normal.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: "Cinzel"; src: url(../../assets/fonts/cinzel-latin-600-normal.woff2) format("woff2"); font-weight: 600; }
+@font-face { font-family: "Cormorant Garamond"; src: url(../../assets/fonts/cormorant-garamond-latin-400-normal.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: "Cormorant Garamond"; src: url(../../assets/fonts/cormorant-garamond-latin-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Cormorant Garamond"; src: url(../../assets/fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2"); font-weight: 600; }
+@page { size: A4; margin: 0; }
+:root { --ink: #2a1a14; --dim: #6b5446; --gold: #a8803e; --rose: #7a2a32; --paper: #fbf7ef; --line: #e2d3b8; --panel: #f4ecdd; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #ddd; }
+body { font: 400 10.2pt/1.5 -apple-system, "Helvetica Neue", Arial, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; margin: 0 auto 8mm; background: var(--paper); position: relative; overflow: hidden; display: flex; flex-direction: column; padding: 16mm 17mm 13mm; page-break-after: always; break-after: page; }
+@media print { html, body { background: none; } .page { margin: 0; } }
+.page:last-child { page-break-after: auto; break-after: auto; }
+.folio { position: absolute; left: 17mm; right: 17mm; bottom: 7mm; display: flex; justify-content: space-between; font: 400 7pt "Cinzel", serif; letter-spacing: .25em; color: var(--gold); text-transform: uppercase; }
+.kicker { font: 400 8pt "Cinzel", serif; letter-spacing: .35em; color: var(--gold); text-transform: uppercase; margin: 0 0 2mm; }
+h1 { font: 400 30pt/1.05 "Cinzel", serif; margin: 0; letter-spacing: .02em; }
+h2 { font: 600 19pt/1.15 "Cormorant Garamond", serif; margin: 0 0 1.5mm; color: var(--rose); }
+h3 { font: 600 12.5pt/1.2 "Cormorant Garamond", serif; margin: 0 0 1.2mm; color: var(--ink); }
+p { margin: 0 0 2.2mm; }
+.lead { font: italic 400 13.5pt/1.35 "Cormorant Garamond", serif; color: var(--dim); }
+.rule { height: 1px; background: linear-gradient(90deg, var(--gold), transparent); margin: 3mm 0 4mm; }
+.small { font-size: 8.4pt; color: var(--dim); }
+code, .mono { font: 400 8.2pt/1.45 ui-monospace, Menlo, monospace; color: #3b2a22; word-break: break-all; }
+a { color: var(--rose); text-decoration: none; }
+figure { margin: 0; }
+figure img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 2px; }
+figcaption { font: italic 400 9.5pt/1.3 "Cormorant Garamond", serif; color: var(--dim); margin-top: 1.2mm; }
+table { width: 100%; border-collapse: collapse; }
+td, th { text-align: left; vertical-align: top; padding: 1.6mm 2mm; border-bottom: 1px solid var(--line); }
+th { font: 600 7.6pt "Cinzel", serif; letter-spacing: .12em; color: var(--gold); text-transform: uppercase; border-bottom: 1px solid var(--gold); }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 4mm 5mm; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4mm; }
+.fill { flex: 1; display: flex; flex-direction: column; }
+.num { display: inline-grid; place-items: center; width: 5.5mm; height: 5.5mm; border-radius: 50%; border: 1px solid var(--gold); color: var(--gold); font: 600 8pt "Cinzel", serif; margin-right: 2mm; }
+.pill { display: inline-block; padding: .4mm 2.2mm; border: 1px solid var(--gold); border-radius: 99px; font-size: 7.8pt; color: var(--rose); margin-right: 1mm; }
+
+/* cover */
+.cover { padding: 0; }
+.hero { height: 128mm; background: #1a100b url(img/forecourt.jpg) center 38% / cover; position: relative; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,12,8,.15) 0%, rgba(20,12,8,.05) 45%, rgba(20,12,8,.85) 100%); }
+.hero .t { position: absolute; left: 17mm; right: 17mm; bottom: 9mm; z-index: 1; color: #fbf3e4; }
+.hero .t .kicker { color: #e3c48a; }
+.hero h1 { font-size: 38pt; color: #fbf3e4; }
+.hero .lead { color: #ecdcc0; margin-top: 2mm; font-size: 15pt; }
+.cover-body { padding: 9mm 17mm 14mm; display: flex; flex-direction: column; gap: 6mm; flex: 1; }
+.facts td:first-child { width: 42mm; font: 600 8pt "Cinzel", serif; letter-spacing: .1em; color: var(--gold); text-transform: uppercase; }
+.facts td { font-size: 9.8pt; }
+.facts tr:last-child td { border-bottom: 0; }
+</style>
+</head>
+<body>
+
+<!-- 1 · Cover + team details -->
+<section class="page cover">
+  <div class="hero"><div class="t">
+    <p class="kicker">MetaEarth Hackathon 2026 · HARBOR · Project Summary</p>
+    <h1>PinkHighland Manor</h1>
+    <p class="lead">Walk a European manor in your browser, and leave something real behind: keepsakes, wishes and support for the artist, recorded on ME Network.</p>
+  </div></div>
+  <div class="cover-body">
+    <div>
+      <p class="kicker">Team details</p>
+      <table class="facts">
+        <tr><td>Team</td><td><b>Pink Highland</b></td></tr>
+        <tr><td>Team captain ME ID</td><td><b>2611218558336</b> &nbsp;·&nbsp; <span class="mono">me1kyme9w9vuvlpx96809vleeulwqwsw3dgg7z4ek</span><br><span class="small">ME Network mainnet · active · KYC level 2 (advanced verification)</span></td></tr>
+        <tr><td>Team members</td><td>Qiu Xianli (仇显利)</td></tr>
+        <tr><td>Project</td><td>PinkHighland Manor</td></tr>
+        <tr><td>Track</td><td>Consumer Products &amp; Payments</td></tr>
+      </table>
+    </div>
+    <div class="box">
+      <p class="kicker">Links</p>
+      <table class="facts">
+        <tr><td>Live demo</td><td><a href="https://haocheno-pinkhighland-manor.static.hf.space">haocheno-pinkhighland-manor.static.hf.space</a><br><span class="small">Hugging Face Space: huggingface.co/spaces/haocheno/pinkhighland-manor</span></td></tr>
+        <tr><td>Repository</td><td><a href="https://github.com/Qq134243/pinkhighland-manor">github.com/Qq134243/pinkhighland-manor</a> <span class="pill">public</span></td></tr>
+        <tr><td>Final commit</td><td><span class="mono">{{COMMIT}}</span></td></tr>
+        <tr><td>Demo video</td><td>PinkHighland-Manor-HARBOR-demo.mp4 (3 min 55 s, English narration and English subtitles), uploaded alongside this PDF</td></tr>
+        <tr><td>Network</td><td>ME Network testnet · EVM chain ID 400 · Cosmos chain <span class="mono">mechain_400-1</span></td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="folio"><span>PinkHighland Manor</span><span>1 / 6</span></div>
+</section>
+
+<!-- 2 · Overview -->
+<section class="page">
+  <p class="kicker">Project overview</p>
+  <h2>A country house you can visit from anywhere, which remembers who came</h2>
+  <p>PinkHighland Manor is a first-person 3D tour of a Georgian-style European manor that runs in any modern browser, phones included. Visitors walk from a lamplit forecourt into a green-silk Great Hall, up a spiral stair to a red-silk Long Gallery of the founder's work, and on to a walnut library and watchmaker's room. Inside the tour, a <b>Visitor Companion</b> lets them connect a wallet and use <b>ME Network</b> without ever leaving the 3D world.</p>
+  <div class="rule"></div>
+  <div class="grid3">
+    <div><h3>Who it is for</h3><p><b>Art lovers and visitors</b> who cannot travel to a gallery, or who find online galleries flat and forgettable.</p></div>
+    <div><h3>&nbsp;</h3><p><b>Independent artists</b> who need a richer showroom than a social feed, and a direct, transparent way to be paid. Resident artist: Helbron Cedner.</p></div>
+    <div><h3>&nbsp;</h3><p><b>Curators, venues and boutique hotels</b> that want digital exhibitions with fair, automatic revenue sharing.</p></div>
+  </div>
+  <div class="rule"></div>
+  <h3>The problem it solves</h3>
+  <div class="grid2" style="margin-bottom:3mm">
+    <p><span class="num">1</span><b>Online art is a grid of thumbnails.</b> It loses scale, light, setting and the joy of discovery.</p>
+    <p><span class="num">2</span><b>A virtual visit leaves nothing behind.</b> There is no proof you were there and nothing you keep.</p>
+    <p><span class="num">3</span><b>Paying an artist directly is hard.</b> Platforms take a cut, and splits with curators are settled by hand and on trust.</p>
+    <p><span class="num">4</span><b>AI guides are unaccountable.</b> No one can later check what an AI said, or which model said it.</p>
+  </div>
+  <div class="fill" style="justify-content:flex-end">
+    <div class="grid3">
+      <figure><img src="img/hall.jpg" alt=""><figcaption>The Great Hall: every painting and object can be opened.</figcaption></figure>
+      <figure><img src="img/gallery.jpg" alt=""><figcaption>The Long Gallery: Helbron Cedner's work beside its drawings.</figcaption></figure>
+      <figure><img src="img/library.jpg" alt=""><figcaption>The Library and watchmaker's room, at dusk.</figcaption></figure>
+    </div>
+  </div>
+  <div class="folio"><span>Project overview</span><span>2 / 6</span></div>
+</section>
+
+<!-- 3 · Features on ME Network -->
+<section class="page">
+  <p class="kicker">Main features · how it uses ME Network</p>
+  <h2>ME Network inside the tour</h2>
+  <p>Press <b>H</b> for the Visitor Companion, then <b>Connect Wallet</b>. The wallet bar shows the address, its <span class="mono">me1…</span> form, and the visitor's <b>ME ID</b>, read straight from the ME Hub.</p>
+  <figure style="margin:1mm 0 4mm"><img src="img/ui-bar.png" alt=""><figcaption>The wallet bar with the demo visitor's verified ME ID (testnet ME ID 2612024854677, bound sub-account).</figcaption></figure>
+  <table>
+    <tr><th style="width:30mm">Feature</th><th style="width:48mm">What the visitor does</th><th>What happens on ME Network</th></tr>
+    <tr><td><b>Wallet + ME ID</b></td><td>Connects MetaMask from the Companion</td><td>Adds or switches to ME Network Testnet and converts the address to <span class="mono">me1…</span>. It then queries the ME Hub kyc module, first as an ETH sub-account (<span class="mono">QuerySubAccountDidResponse</span>), then as a main account (<span class="mono">did/did</span>).</td></tr>
+    <tr><td><b>Support the artist</b></td><td>Pays 0.01–0.1 MEC on an artwork, with an optional public message</td><td><span class="mono">PatronageSplitter</span> splits it <b>80 / 15 / 5</b> (artist / manor / curator) <b>within the same transaction</b>. A payee that cannot receive is credited for later withdrawal. Per-artwork totals are read back from chain.</td></tr>
+    <tr><td><b>On-chain keepsake</b></td><td>Designs a card, then <i>Mint on ME Network</i></td><td><span class="mono">ManorKeepsake</span> mints a <b>soulbound ERC-721 (ERC-5192)</b> holding the artwork key and the keccak hashes of the card PNG and the note. The visitor's <b>ME ID is printed on the card</b>, so it is part of the minted hash.</td></tr>
+    <tr><td><b>Wish anchoring</b></td><td>Sends a wish down the river, then anchors it</td><td><span class="mono">ProvenanceRegistry</span> stores the wish's hash, its author and the time. The words stay private; the wish's existence and integrity can be proven.</td></tr>
+    <tr><td><b>AI provenance</b></td><td>Anchors an online AI butler answer</td><td>The answer's hash, the <b>model name</b> and the time are stored, so anyone can later verify what the AI wrote. Offline (non-AI) answers get no anchor button.</td></tr>
+  </table>
+  <div class="fill" style="justify-content:flex-end">
+    <svg viewBox="0 0 700 170" width="100%" style="display:block">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a8803e"/></marker></defs>
+      <g font-family="-apple-system, Helvetica, Arial" font-size="11" fill="#2a1a14">
+        <rect x="4" y="40" width="170" height="92" rx="4" fill="#f4ecdd" stroke="#a8803e"/>
+        <text x="89" y="62" text-anchor="middle" font-weight="700">Visitor's browser</text>
+        <text x="89" y="80" text-anchor="middle">three.js manor</text><text x="89" y="96" text-anchor="middle">Visitor Companion</text><text x="89" y="112" text-anchor="middle">js/chain.js (ethers v6)</text>
+        <rect x="236" y="8" width="150" height="58" rx="4" fill="#fbf7ef" stroke="#a8803e"/>
+        <text x="311" y="31" text-anchor="middle" font-weight="700">Visitor's wallet</text><text x="311" y="48" text-anchor="middle">signs every write</text>
+        <rect x="236" y="104" width="150" height="58" rx="4" fill="#fbf7ef" stroke="#a8803e"/>
+        <text x="311" y="127" text-anchor="middle" font-weight="700">ME Hub REST</text><text x="311" y="144" text-anchor="middle">kyc / did → ME ID</text>
+        <rect x="446" y="8" width="250" height="100" rx="4" fill="#f4ecdd" stroke="#7a2a32"/>
+        <text x="571" y="30" text-anchor="middle" font-weight="700" fill="#7a2a32">ME Network EVM · chain 400</text>
+        <text x="571" y="52" text-anchor="middle">ManorKeepsake (soulbound ERC-721)</text><text x="571" y="70" text-anchor="middle">PatronageSplitter (80 / 15 / 5)</text><text x="571" y="88" text-anchor="middle">ProvenanceRegistry (hash anchors)</text>
+        <rect x="446" y="124" width="250" height="38" rx="4" fill="#fbf7ef" stroke="#7a2a32"/>
+        <text x="571" y="147" text-anchor="middle">Hub: MsgCreateSubAccount binds wallet → ME ID</text>
+      </g>
+      <g stroke="#a8803e" stroke-width="1.4" fill="none" marker-end="url(#ar)">
+        <path d="M174 70 L234 40"/><path d="M174 104 L234 130"/><path d="M386 37 L444 50"/><path d="M386 133 L444 143"/>
+      </g>
+    </svg>
+    <p class="small" style="margin-top:2mm">Reads go to the official testnet HTTPS gateways (EVM <span class="mono">beta-hub-8545</span>, Hub REST <span class="mono">beta-hub-1317.explorer-testnet.me</span>). The page never sees a private key.</p>
+  </div>
+  <div class="folio"><span>Features · ME Network</span><span>3 / 6</span></div>
+</section>
+
+<!-- 4 · In the tour -->
+<section class="page">
+  <p class="kicker">Main features · in the tour</p>
+  <h2>What the visitor sees</h2>
+  <div class="grid2" style="align-items:start">
+    <figure><img src="img/ui-support.jpg" alt=""><figcaption><b>Support the artist.</b> 0.01 MEC on “Gem Necklace”, split on the spot: artist 0.008, manor 0.0015, curator 0.0005. The running total is read from the contract.</figcaption></figure>
+    <figure><img src="img/ui-mint.jpg" alt=""><figcaption><b>On-chain keepsake.</b> Minted as a soulbound token; only the fingerprints of the card image and the note go on chain.</figcaption></figure>
+  </div>
+  <figure style="margin-top:4mm"><img src="img/card-detail.jpg" alt=""><figcaption><b>The keepsake card</b> (1200 × 1600 PNG, lower half). The visitor's ME ID is printed under the signature, “ME ID · 2612024854677 · Verified on ME Network”, and becomes part of the hash that is minted.</figcaption></figure>
+  <div class="fill" style="justify-content:flex-end">
+    <div class="grid2" style="align-items:end">
+      <figure><img src="img/ui-wish.jpg" alt=""><figcaption><b>Wish anchoring.</b> The wish floats down the river as a paper boat; its fingerprint is anchored with a timestamp.</figcaption></figure>
+      <figure><img src="img/wishes.jpg" alt=""><figcaption>Letters of Wishes, part of the Visitor Companion.</figcaption></figure>
+    </div>
+  </div>
+  <div class="folio"><span>Features · in the tour</span><span>4 / 6</span></div>
+</section>
+
+<!-- 5 · Code & how to try -->
+<section class="page">
+  <p class="kicker">Code and how to try the project</p>
+  <h2>Repository, final commit and instructions</h2>
+  <table class="facts" style="margin-bottom:4mm">
+    <tr><td>Repository</td><td><a href="https://github.com/Qq134243/pinkhighland-manor">https://github.com/Qq134243/pinkhighland-manor</a> (public, no access request needed)</td></tr>
+    <tr><td>Final commit</td><td><span class="mono">{{COMMIT_FULL}}</span></td></tr>
+    <tr><td>Live demo</td><td><a href="https://haocheno-pinkhighland-manor.static.hf.space">https://haocheno-pinkhighland-manor.static.hf.space</a><br><span class="small">Static build with the ME Network features. The AI butler runs offline there (no server), and wishes float locally because the wish service blocks that domain. The local version below has everything.</span></td></tr>
+  </table>
+  <div class="grid2">
+    <div class="box">
+      <h3>Try it online (2 minutes)</h3>
+      <p>1. Open the live demo; press <b>Enter the Manor</b>, then <b>Begin the Tour</b>.</p>
+      <p>2. Walk with <b>WASD</b> and the mouse (on a phone: joystick and drag). Press <b>H</b> for the Companion.</p>
+      <p>3. <b>Connect Wallet</b> (MetaMask). The page adds <i>ME Network Testnet</i> (chain ID 400, MEC). Free test MEC: <a href="https://www.mec.me/en-US/faucet">mec.me/en-US/faucet</a>.</p>
+      <p>4. Handbook → Gem Necklace → <b>Support This Work</b>; Keepsake → <b>Mint on ME Network</b>; Letters of Wishes → send, then <b>Anchor this wish</b>.</p>
+    </div>
+    <div class="box">
+      <h3>Run locally (full version)</h3>
+      <p class="mono" style="white-space:pre-wrap;margin:0">git clone https://github.com/Qq134243/pinkhighland-manor.git
+cd pinkhighland-manor
+git checkout {{COMMIT}}
+# optional: online AI butler
+export MODELSCOPE_API_KEY=…
+node serve.mjs   # Node 18+
+open http://localhost:8080</p>
+      <p class="small" style="margin-top:2mm">Without a key the butler answers in offline mode from the curator's notes.</p>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:5mm">
+    <div>
+      <h3>Contracts and tests</h3>
+      <p class="mono" style="white-space:pre-wrap">cd chain &amp;&amp; npm install
+npx hardhat test        # 9 tests
+npx hardhat run scripts/check-network.js \
+  --network metestnet   # read-only check</p>
+      <p class="small">Solidity 0.8.24, Paris EVM target. End-to-end browser test with real testnet transactions: <span class="mono">tools/chain-test.mjs</span> (12 checks).</p>
+    </div>
+    <div>
+      <h3>Pre-existing work vs. hackathon work</h3>
+      <p><b>Before HARBOR</b> (baseline commit <span class="mono">31e42ff</span>): the 3D manor and the Visitor Companion. <b>No blockchain, and a Chinese interface.</b></p>
+      <p><b>During HARBOR</b> (every commit after <span class="mono">31e42ff</span>): the three contracts, tests and deployment; wallet and ME ID; keepsakes printed with the ME ID; patronage splits; anchoring of wishes and AI answers; the bound demo ME ID; the Hugging Face build; the full English interface; and the demo video pipeline.</p>
+    </div>
+  </div>
+  <div class="fill" style="justify-content:flex-end">
+    <p class="small">Repository map: <span class="mono">chain/</span> contracts, tests, deploy and identity scripts · <span class="mono">js/chain.js</span> ME Network in the browser · <span class="mono">chain/deployments/</span> deployment and sample records · <span class="mono">docs/HARBOR-project-description.md</span> full write-up.</p>
+  </div>
+  <div class="folio"><span>Code · how to try</span><span>5 / 6</span></div>
+</section>
+
+<!-- 6 · Evidence -->
+<section class="page">
+  <p class="kicker">ME Network evidence</p>
+  <h2>Contracts, transactions and identity records</h2>
+  <p class="small">ME Network testnet, EVM chain ID 400 (RPC <span class="mono">https://beta-hub-8545.explorer-testnet.me</span>). Full machine-readable records are in the repository: <span class="mono">chain/deployments/metestnet.json</span> and <span class="mono">metestnet-samples.json</span>.</p>
+  <table style="margin-top:2mm">
+    <tr><th style="width:42mm">Contract</th><th>Address</th><th>Deployment transaction</th></tr>
+    <tr><td><b>ManorKeepsake</b></td><td class="mono">0x974fBF31a2F6c303c33C52Cd4e484Bae1F6e0007</td><td class="mono">0xbd57e14a426cd1f681b512ea8d8aad9851c7bde279a464255459d23bd3b3ed8f</td></tr>
+    <tr><td><b>PatronageSplitter</b></td><td class="mono">0xbe773f20BBAe226302c4342955309286A6308A2f</td><td class="mono">0x3876d767f21e2662e31c9ea956c8ae0f351dda68613234ca90100073f814e3b6</td></tr>
+    <tr><td><b>ProvenanceRegistry</b></td><td class="mono">0x4182fEDCa1a56d445a48D9cF42CA2F4Dd3d76C8A</td><td class="mono">0xa5aee06336df0a3d24dfe3dc3ba8c6e9c4699e1ff142cfbbd9bf3193d470d39e</td></tr>
+  </table>
+  <table style="margin-top:4mm">
+    <tr><th style="width:62mm">Sample call</th><th>Transaction</th></tr>
+    <tr><td>Keepsake mint, token #1</td><td class="mono">0x20bbd282d28727423e4443a326ba3bf4e52c1d019447923da623884d1a564fc6</td></tr>
+    <tr><td>Patronage 0.01 MEC → 0.008 / 0.0015 / 0.0005</td><td class="mono">0x709bb80385946cb0e44325e9cd25969d3aa6b698066892f3bd11a097c94f418f</td></tr>
+    <tr><td>Wish anchor</td><td class="mono">0xf76ff75435baf97b2d098ae4d61a2329bd49a077695937a87be927bb3217823f</td></tr>
+    <tr><td>AI answer anchor (model recorded)</td><td class="mono">0x70904bf21631912d14635723261d8f96404042615c2cd5cecb304d20569d262a</td></tr>
+    <tr><td>Revenue splits</td><td>15 artworks set to 80 / 15 / 5 via <span class="mono">setSplit</span> (one transaction each, listed in metestnet.json)</td></tr>
+  </table>
+  <table style="margin-top:4mm">
+    <tr><th style="width:62mm">ME ID</th><th>Record</th></tr>
+    <tr><td>Demo visitor ME ID (testnet)</td><td><b>2612024854677</b> · active · KYC level 2 · main account <span class="mono">me1ffkm62qzrwy705k8e978k6qvs8ejazlgf49dn6</span></td></tr>
+    <tr><td>Sub-account binding (Hub, <span class="mono">MsgCreateSubAccount</span>)</td><td class="mono">A940FC2D0C1CAAB1C1BA02436A5D771652CA1581B59F1C90A6B97BB1BE11AFE6</td></tr>
+    <tr><td>Bound wallet (used in the video)</td><td class="mono">0xc257083Eb6bb7d4B25dCfAdd0FA6BFd27487F3Cb = me1cftss04khd75kfwultwslf4l6f6g0u7trwh2ds</td></tr>
+    <tr><td>Team captain ME ID (mainnet)</td><td><b>2611218558336</b> · <span class="mono">me1kyme9w9vuvlpx96809vleeulwqwsw3dgg7z4ek</span></td></tr>
+  </table>
+  <div class="fill" style="justify-content:flex-end">
+    <div class="box">
+      <h3>How to verify</h3>
+      <p class="mono" style="white-space:pre-wrap;margin:0"># a transaction receipt (status 0x1 = success)
+curl -s -A verify -X POST https://beta-hub-8545.explorer-testnet.me -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"eth_getTransactionReceipt","params":["0x709bb803…f418f"]}'
+# the ME ID bound to the demo wallet
+curl -s "https://beta-hub-1317.explorer-testnet.me/metaearth/kyc/QuerySubAccountDidResponse?sub_account=me1cftss04khd75kfwultwslf4l6f6g0u7trwh2ds"</p>
+      <p class="small" style="margin:2mm 0 0">The browser tests and the demo video produced many further support, mint and anchor transactions from these contracts. At this demo stage all three payee roles point to the team's deployer wallet <span class="mono">0x9D4b50f6B25fF4930a61777c0638CC4bc313D5A5</span>.</p>
+    </div>
+  </div>
+  <div class="folio"><span>ME Network evidence</span><span>6 / 6</span></div>
+</section>
+
+</body>
+</html>
