@@ -206,6 +206,7 @@ async function boot() {
   ui.loading(0.97, 'Lighting the candles…');
   applyQuality(quality); applyTime();
   for (const g of Object.values(ctx.groups)) g.visible = true;
+  if (isTouch) shrinkTextures(512); // 手机：首次上传显卡前把贴图缩到 ≤512，避免显存超限被系统强制刷新
   const stop = STOPS[0];
   player.place(...stop.pos, stop.yaw, -0.04);
   await renderer.compileAsync(scene, camera).catch(() => renderer.compile(scene, camera));
@@ -360,6 +361,35 @@ function surfaceAt(p) {
 // ── 主循环
 const clock = new THREE.Clock();
 let fpsT = 0, fpsN = 0, fps = 60, lowFor = 0;
+// 手机显存很紧：实测整座庄园的贴图约 790 MB（255 张，132 张大于 512），iPhone Safari 会因此把页面强制重载。
+// 在第一次渲染之前，把场景里所有大于 limit 的贴图画到小画布上换掉（同一张源图只缩一次，克隆的贴图共用）。
+function shrinkTextures(limit) {
+  const done = new Map(); let n = 0, before = 0, after = 0;
+  const shrink = (img) => {
+    if (done.has(img)) return done.get(img);
+    const w = img.width || img.naturalWidth || 0, h = img.height || img.naturalHeight || 0;
+    let out = img;
+    if (w && h && Math.max(w, h) > limit) {
+      const k = limit / Math.max(w, h), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      out = c; n++; before += w * h; after += c.width * c.height;
+      if (typeof img.close === 'function') { try { img.close(); } catch { /* ImageBitmap 已释放 */ } }
+    }
+    done.set(img, out); return out;
+  };
+  scene.traverse((o) => {
+    const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
+    for (const m of ms) for (const key in m) {
+      const t = m[key];
+      if (!t || !t.isTexture || t.isRenderTargetTexture || !t.image || t.isDataTexture || t.isCompressedTexture) continue;
+      const img = shrink(t.image);
+      if (img !== t.image) { t.image = img; t.needsUpdate = true; }
+    }
+  });
+  console.log(`mobile textures: ${n} shrunk to ≤${limit}px, ${(before * 5.3 / 1e6).toFixed(0)} MB → ${(after * 5.3 / 1e6).toFixed(0)} MB (RGBA + mipmaps)`);
+}
+
 function frame() {
   requestAnimationFrame(frame);
   const dt = Math.min(clock.getDelta(), 0.05);
