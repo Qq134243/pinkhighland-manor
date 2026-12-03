@@ -6,7 +6,7 @@
 |---|---|
 | Hackathon | MetaEarth Hackathon 2026: HARBOR |
 | Track | Consumer Products & Payments |
-| Team | PinkHighland *(members: TBD)* |
+| Team | Pink Highland · captain Liu Haochen (刘昊辰, ME ID 2611218558336) · Qiu Xianli (仇显利) |
 | Live demo | https://huggingface.co/spaces/haocheno/pinkhighland-manor |
 | Repository | https://github.com/Qq134243/pinkhighland-manor |
 | Demo video | *(link TBD, English voice-over and subtitles)* |
