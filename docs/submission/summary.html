@@ -37,13 +37,13 @@ th { font: 600 7.6pt "Cinzel", serif; letter-spacing: .12em; color: var(--gold);
 .box { background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 4mm 5mm; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
 .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4mm; }
-.fill { flex: 1; display: flex; flex-direction: column; }
+.fill { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 .num { display: inline-grid; place-items: center; width: 5.5mm; height: 5.5mm; border-radius: 50%; border: 1px solid var(--gold); color: var(--gold); font: 600 8pt "Cinzel", serif; margin-right: 2mm; }
 .pill { display: inline-block; padding: .4mm 2.2mm; border: 1px solid var(--gold); border-radius: 99px; font-size: 7.8pt; color: var(--rose); margin-right: 1mm; }
 
 /* cover */
 .cover { padding: 0; }
-.hero { height: 128mm; background: #1a100b url(img/forecourt.jpg) center 38% / cover; position: relative; }
+.hero { height: 128mm; background: #1a100b url(img/clean-hero.jpg) center 42% / cover; position: relative; }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,12,8,.15) 0%, rgba(20,12,8,.05) 45%, rgba(20,12,8,.85) 100%); }
 .hero .t { position: absolute; left: 17mm; right: 17mm; bottom: 9mm; z-index: 1; color: #fbf3e4; }
 .hero .t .kicker { color: #e3c48a; }
@@ -53,6 +53,10 @@ th { font: 600 7.6pt "Cinzel", serif; letter-spacing: .12em; color: var(--gold);
 .facts td:first-child { width: 42mm; font: 600 8pt "Cinzel", serif; letter-spacing: .1em; color: var(--gold); text-transform: uppercase; }
 .facts td { font-size: 9.8pt; }
 .facts tr:last-child td { border-bottom: 0; }
+.cover-img { height: 100%; width: 100%; object-fit: cover; }
+.photo { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.photo img { flex: 1 1 0; height: 0; min-height: 0; width: 100%; object-fit: cover; }
+.tight td { padding: 1.2mm 2mm; }
 </style>
 </head>
 <body>
@@ -108,11 +112,11 @@ th { font: 600 7.6pt "Cinzel", serif; letter-spacing: .12em; color: var(--gold);
     <p><span class="num">3</span><b>Paying an artist directly is hard.</b> Platforms take a cut, and splits with curators are settled by hand and on trust.</p>
     <p><span class="num">4</span><b>AI guides are unaccountable.</b> No one can later check what an AI said, or which model said it.</p>
   </div>
-  <div class="fill" style="justify-content:flex-end">
-    <div class="grid3">
-      <figure><img src="img/hall.jpg" alt=""><figcaption>The Great Hall: every painting and object can be opened.</figcaption></figure>
-      <figure><img src="img/gallery.jpg" alt=""><figcaption>The Long Gallery: Helbron Cedner's work beside its drawings.</figcaption></figure>
-      <figure><img src="img/library.jpg" alt=""><figcaption>The Library and watchmaker's room, at dusk.</figcaption></figure>
+  <div class="fill" style="gap:3mm">
+    <figure class="photo" style="flex:1"><img src="img/clean-hall.jpg" alt=""><figcaption>The Great Hall: green silk damask, a marble fireplace; every painting and object can be opened and turned in your hand.</figcaption></figure>
+    <div class="grid2" style="height:58mm">
+      <figure class="photo"><img src="img/clean-gallery.jpg" alt=""><figcaption>The Long Gallery, home to Helbron Cedner's work.</figcaption></figure>
+      <figure class="photo"><img src="img/clean-library.jpg" alt=""><figcaption>The Library, with the watchmaker's room behind glass.</figcaption></figure>
     </div>
   </div>
   <div class="folio"><span>Project overview</span><span>2 / 6</span></div>
@@ -132,25 +136,26 @@ th { font: 600 7.6pt "Cinzel", serif; letter-spacing: .12em; color: var(--gold);
     <tr><td><b>Wish anchoring</b></td><td>Sends a wish down the river, then anchors it</td><td><span class="mono">ProvenanceRegistry</span> stores the wish's hash, its author and the time. The words stay private; the wish's existence and integrity can be proven.</td></tr>
     <tr><td><b>AI provenance</b></td><td>Anchors an online AI butler answer</td><td>The answer's hash, the <b>model name</b> and the time are stored, so anyone can later verify what the AI wrote. Offline (non-AI) answers get no anchor button.</td></tr>
   </table>
-  <div class="fill" style="justify-content:flex-end">
-    <svg viewBox="0 0 700 170" width="100%" style="display:block">
+  <div class="fill" style="justify-content:center">
+    <svg viewBox="0 0 700 250" width="100%" style="display:block">
       <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a8803e"/></marker></defs>
-      <g font-family="-apple-system, Helvetica, Arial" font-size="11" fill="#2a1a14">
-        <rect x="4" y="40" width="170" height="92" rx="4" fill="#f4ecdd" stroke="#a8803e"/>
-        <text x="89" y="62" text-anchor="middle" font-weight="700">Visitor's browser</text>
-        <text x="89" y="80" text-anchor="middle">three.js manor</text><text x="89" y="96" text-anchor="middle">Visitor Companion</text><text x="89" y="112" text-anchor="middle">js/chain.js (ethers v6)</text>
-        <rect x="236" y="8" width="150" height="58" rx="4" fill="#fbf7ef" stroke="#a8803e"/>
-        <text x="311" y="31" text-anchor="middle" font-weight="700">Visitor's wallet</text><text x="311" y="48" text-anchor="middle">signs every write</text>
-        <rect x="236" y="104" width="150" height="58" rx="4" fill="#fbf7ef" stroke="#a8803e"/>
-        <text x="311" y="127" text-anchor="middle" font-weight="700">ME Hub REST</text><text x="311" y="144" text-anchor="middle">kyc / did → ME ID</text>
-        <rect x="446" y="8" width="250" height="100" rx="4" fill="#f4ecdd" stroke="#7a2a32"/>
-        <text x="571" y="30" text-anchor="middle" font-weight="700" fill="#7a2a32">ME Network EVM · chain 400</text>
-        <text x="571" y="52" text-anchor="middle">ManorKeepsake (soulbound ERC-721)</text><text x="571" y="70" text-anchor="middle">PatronageSplitter (80 / 15 / 5)</text><text x="571" y="88" text-anchor="middle">ProvenanceRegistry (hash anchors)</text>
-        <rect x="446" y="124" width="250" height="38" rx="4" fill="#fbf7ef" stroke="#7a2a32"/>
-        <text x="571" y="147" text-anchor="middle">Hub: MsgCreateSubAccount binds wallet → ME ID</text>
+      <text x="0" y="14" font-family="Cinzel, serif" font-size="11" letter-spacing="3" fill="#a8803e">ARCHITECTURE</text>
+      <g font-family="-apple-system, Helvetica, Arial" font-size="13" fill="#2a1a14">
+        <rect x="2" y="70" width="178" height="120" rx="5" fill="#f4ecdd" stroke="#a8803e"/>
+        <text x="91" y="100" text-anchor="middle" font-weight="700">Visitor's browser</text>
+        <text x="91" y="124" text-anchor="middle">three.js manor</text><text x="91" y="146" text-anchor="middle">Visitor Companion</text><text x="91" y="168" text-anchor="middle">js/chain.js · ethers v6</text>
+        <rect x="236" y="30" width="160" height="74" rx="5" fill="#fbf7ef" stroke="#a8803e"/>
+        <text x="316" y="61" text-anchor="middle" font-weight="700">Visitor's wallet</text><text x="316" y="84" text-anchor="middle">signs every write</text>
+        <rect x="236" y="158" width="160" height="74" rx="5" fill="#fbf7ef" stroke="#a8803e"/>
+        <text x="316" y="189" text-anchor="middle" font-weight="700">ME Hub REST</text><text x="316" y="212" text-anchor="middle">kyc / did → ME ID</text>
+        <rect x="446" y="22" width="252" height="128" rx="5" fill="#f4ecdd" stroke="#7a2a32"/>
+        <text x="572" y="50" text-anchor="middle" font-weight="700" fill="#7a2a32">ME Network EVM · chain 400</text>
+        <text x="572" y="78" text-anchor="middle">ManorKeepsake · soulbound ERC-721</text><text x="572" y="102" text-anchor="middle">PatronageSplitter · 80 / 15 / 5</text><text x="572" y="126" text-anchor="middle">ProvenanceRegistry · hash anchors</text>
+        <rect x="446" y="170" width="252" height="52" rx="5" fill="#fbf7ef" stroke="#7a2a32"/>
+        <text x="572" y="193" text-anchor="middle">ME Hub: MsgCreateSubAccount</text><text x="572" y="212" text-anchor="middle" font-size="11.5" fill="#6b5446">binds the wallet to its ME ID</text>
       </g>
-      <g stroke="#a8803e" stroke-width="1.4" fill="none" marker-end="url(#ar)">
-        <path d="M174 70 L234 40"/><path d="M174 104 L234 130"/><path d="M386 37 L444 50"/><path d="M386 133 L444 143"/>
+      <g stroke="#a8803e" stroke-width="1.6" fill="none" marker-end="url(#ar)">
+        <path d="M180 110 L234 70"/><path d="M180 150 L234 192"/><path d="M396 67 L444 80"/><path d="M396 195 L444 196"/>
       </g>
     </svg>
     <p class="small" style="margin-top:2mm">Reads go to the official testnet HTTPS gateways (EVM <span class="mono">beta-hub-8545</span>, Hub REST <span class="mono">beta-hub-1317.explorer-testnet.me</span>). The page never sees a private key.</p>
@@ -166,12 +171,10 @@ th { font: 600 7.6pt "Cinzel", serif; letter-spacing: .12em; color: var(--gold);
     <figure><img src="img/ui-support.jpg" alt=""><figcaption><b>Support the artist.</b> 0.01 MEC on “Gem Necklace”, split on the spot: artist 0.008, manor 0.0015, curator 0.0005. The running total is read from the contract.</figcaption></figure>
     <figure><img src="img/ui-mint.jpg" alt=""><figcaption><b>On-chain keepsake.</b> Minted as a soulbound token; only the fingerprints of the card image and the note go on chain.</figcaption></figure>
   </div>
-  <figure style="margin-top:4mm"><img src="img/card-detail.jpg" alt=""><figcaption><b>The keepsake card</b> (1200 × 1600 PNG, lower half). The visitor's ME ID is printed under the signature, “ME ID · 2612024854677 · Verified on ME Network”, and becomes part of the hash that is minted.</figcaption></figure>
-  <div class="fill" style="justify-content:flex-end">
-    <div class="grid2" style="align-items:end">
-      <figure><img src="img/ui-wish.jpg" alt=""><figcaption><b>Wish anchoring.</b> The wish floats down the river as a paper boat; its fingerprint is anchored with a timestamp.</figcaption></figure>
-      <figure><img src="img/wishes.jpg" alt=""><figcaption>Letters of Wishes, part of the Visitor Companion.</figcaption></figure>
-    </div>
+  <figure style="margin-top:3mm"><img src="img/card-detail.jpg" alt=""><figcaption><b>The keepsake card</b> (1200 × 1600 PNG, lower half). The visitor's ME ID is printed under the signature, “ME ID · 2612024854677 · Verified on ME Network”, and becomes part of the hash that is minted.</figcaption></figure>
+  <div class="fill" style="margin-top:4mm;gap:3mm">
+    <figure class="photo" style="flex:1"><img src="img/clean-river.jpg" alt=""><figcaption><b>Letters of Wishes.</b> Each wish becomes a paper boat on a real-time 3D river; hold one and it stops to unfold its letter.</figcaption></figure>
+    <figure><img src="img/ui-wish.jpg" alt=""><figcaption><b>Wish anchoring.</b> After sending, the visitor anchors the wish's fingerprint on ME Network with a timestamp; the words stay private.</figcaption></figure>
   </div>
   <div class="folio"><span>Features · in the tour</span><span>4 / 6</span></div>
 </section>
@@ -212,7 +215,8 @@ open http://localhost:8080</p>
 npx hardhat test        # 9 tests
 npx hardhat run scripts/check-network.js \
   --network metestnet   # read-only check</p>
-      <p class="small">Solidity 0.8.24, Paris EVM target. End-to-end browser test with real testnet transactions: <span class="mono">tools/chain-test.mjs</span> (12 checks).</p>
+      <p class="small">Solidity 0.8.24, Paris EVM target.</p>
+      <p style="margin:0 0 1mm"><b>Tested:</b> 9 contract tests · 12 browser checks with real testnet transactions (<span class="mono">tools/chain-test.mjs</span>) · 19 Visitor Companion checks · phone suite. Run locally, on the static build and on the live Space.</p>
     </div>
     <div>
       <h3>Pre-existing work vs. hackathon work</h3>
@@ -220,7 +224,8 @@ npx hardhat run scripts/check-network.js \
       <p><b>During HARBOR</b> (every commit after <span class="mono">31e42ff</span>): the three contracts, tests and deployment; wallet and ME ID; keepsakes printed with the ME ID; patronage splits; anchoring of wishes and AI answers; the bound demo ME ID; the Hugging Face build; the full English interface; and the demo video pipeline.</p>
     </div>
   </div>
-  <div class="fill" style="justify-content:flex-end">
+  <div class="fill" style="gap:2mm;margin-top:3mm">
+    <figure class="photo" style="flex:1"><img src="img/mobile.jpg" alt=""><figcaption>On a phone: forced landscape, joystick, tap to inspect; textures are scaled for mobile memory.</figcaption></figure>
     <p class="small">Repository map: <span class="mono">chain/</span> contracts, tests, deploy and identity scripts · <span class="mono">js/chain.js</span> ME Network in the browser · <span class="mono">chain/deployments/</span> deployment and sample records · <span class="mono">docs/HARBOR-project-description.md</span> full write-up.</p>
   </div>
   <div class="folio"><span>Code · how to try</span><span>5 / 6</span></div>
@@ -231,13 +236,13 @@ npx hardhat run scripts/check-network.js \
   <p class="kicker">ME Network evidence</p>
   <h2>Contracts, transactions and identity records</h2>
   <p class="small">ME Network testnet, EVM chain ID 400 (RPC <span class="mono">https://beta-hub-8545.explorer-testnet.me</span>). Full machine-readable records are in the repository: <span class="mono">chain/deployments/metestnet.json</span> and <span class="mono">metestnet-samples.json</span>.</p>
-  <table style="margin-top:2mm">
+  <table class="tight" style="margin-top:2mm">
     <tr><th style="width:42mm">Contract</th><th>Address</th><th>Deployment transaction</th></tr>
     <tr><td><b>ManorKeepsake</b></td><td class="mono">0x974fBF31a2F6c303c33C52Cd4e484Bae1F6e0007</td><td class="mono">0xbd57e14a426cd1f681b512ea8d8aad9851c7bde279a464255459d23bd3b3ed8f</td></tr>
     <tr><td><b>PatronageSplitter</b></td><td class="mono">0xbe773f20BBAe226302c4342955309286A6308A2f</td><td class="mono">0x3876d767f21e2662e31c9ea956c8ae0f351dda68613234ca90100073f814e3b6</td></tr>
     <tr><td><b>ProvenanceRegistry</b></td><td class="mono">0x4182fEDCa1a56d445a48D9cF42CA2F4Dd3d76C8A</td><td class="mono">0xa5aee06336df0a3d24dfe3dc3ba8c6e9c4699e1ff142cfbbd9bf3193d470d39e</td></tr>
   </table>
-  <table style="margin-top:4mm">
+  <table class="tight" style="margin-top:3mm">
     <tr><th style="width:62mm">Sample call</th><th>Transaction</th></tr>
     <tr><td>Keepsake mint, token #1</td><td class="mono">0x20bbd282d28727423e4443a326ba3bf4e52c1d019447923da623884d1a564fc6</td></tr>
     <tr><td>Patronage 0.01 MEC → 0.008 / 0.0015 / 0.0005</td><td class="mono">0x709bb80385946cb0e44325e9cd25969d3aa6b698066892f3bd11a097c94f418f</td></tr>
@@ -245,7 +250,7 @@ npx hardhat run scripts/check-network.js \
     <tr><td>AI answer anchor (model recorded)</td><td class="mono">0x70904bf21631912d14635723261d8f96404042615c2cd5cecb304d20569d262a</td></tr>
     <tr><td>Revenue splits</td><td>15 artworks set to 80 / 15 / 5 via <span class="mono">setSplit</span> (one transaction each, listed in metestnet.json)</td></tr>
   </table>
-  <table style="margin-top:4mm">
+  <table class="tight" style="margin-top:3mm">
     <tr><th style="width:62mm">ME ID</th><th>Record</th></tr>
     <tr><td>Demo visitor ME ID (testnet)</td><td><b>2612024854677</b> · active · KYC level 2 · main account <span class="mono">me1ffkm62qzrwy705k8e978k6qvs8ejazlgf49dn6</span></td></tr>
     <tr><td>Sub-account binding (Hub, <span class="mono">MsgCreateSubAccount</span>)</td><td class="mono">A940FC2D0C1CAAB1C1BA02436A5D771652CA1581B59F1C90A6B97BB1BE11AFE6</td></tr>
